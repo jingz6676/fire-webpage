@@ -56,3 +56,26 @@ details.demonstrations{padding:0;margin-top:0;margin-bottom:58px;border-top:1px 
 .recording-figure video{width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;background:#eee}
 .recording-figure figcaption{margin-top:12px}
 @media(max-width:760px){.deployment-recordings{gap:26px}}
+
+/* Explain the task before showing evaluation results. */
+.problem-heading{max-width:900px;margin-bottom:34px}
+.problem-heading h2{margin:10px 0 20px}
+.problem-lead{font-size:19px;line-height:1.7;color:var(--muted);max-width:860px}
+.problem-lead strong{font-weight:600;color:var(--ink)}
+.problem-demonstration{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:36px;align-items:start}
+.problem-goal{padding:4px 0 0}
+.problem-goal h3,.policy-interface h3{font:500 27px/1.3 var(--serif)}
+.problem-goal p{font-size:15px;line-height:1.8;color:var(--muted);margin-top:16px}
+.problem-goal .grasp-definition{font-size:17px;color:var(--ink);margin-top:10px}
+.policy-interface{display:grid;grid-template-columns:1fr 1fr;gap:48px;border-top:1px solid var(--line);padding-top:30px;margin-top:36px}
+.policy-interface p{font-size:15px;line-height:1.8;color:var(--muted)}
+.policy-observations p+p{margin-top:20px}
+.policy-observations strong{font-weight:500;color:var(--ink)}
+.policy-interface .policy-equation{font:400 29px/1.6 var(--serif);color:var(--ink);margin:12px 0}
+.math-inline{white-space:nowrap;font-family:var(--serif);font-size:1.1em;color:var(--ink)}
+.math-inline sub,.policy-equation sub{font-size:.65em}.math-inline sup{font-size:.65em}
+.paper-abstract{max-width:100%;margin:36px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.paper-abstract summary{cursor:pointer;padding:20px 0;font:500 25px/1.4 var(--serif)}
+.paper-abstract>p{padding:0 0 26px;font-size:16px;line-height:1.9;color:var(--muted);max-width:960px}
+@media(max-width:900px){.problem-demonstration{grid-template-columns:1.4fr 1fr;gap:26px}.policy-interface{gap:30px}}
+@media(max-width:760px){.problem-heading{margin-bottom:24px}.problem-lead{font-size:17px;line-height:1.75}.problem-demonstration{grid-template-columns:1fr;gap:24px}.problem-goal h3,.policy-interface h3{font-size:25px}.problem-goal p{font-size:15px}.policy-interface{grid-template-columns:1fr;gap:28px;margin-top:28px;padding-top:26px}.paper-abstract{margin-top:28px}.paper-abstract>p{font-size:15px}}

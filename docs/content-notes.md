@@ -32,7 +32,7 @@ Each supplied source recording appears in one location only. The former hero exc
 | Location | Source recording |
 | --- | --- |
 | Full-screen opening | tools-and-slender-objects.mp4 |
-| Introduction | flat-object-reorientation.mp4 |
+| Problem Formulation | flat-object-reorientation.mp4 |
 | Real-world deployment: Pliers | pliers-reorientation.mp4 |
 | Real-world deployment: Spray bottle | bottle-shaped-object.mp4 |
 
@@ -41,3 +41,8 @@ Portrait phones use tools-and-slender-objects-portrait.mp4 in the same opening p
 The title and authors appear after the first viewport. Only the method overview remains a static research figure; figure-specific teaser and setup captions are omitted when those figures are replaced by footage.
 
 Research copy is quoted from the manuscript’s abstract, introduction, method headings, teaser caption, experimental results, and limitations. Formula markup, capitalization, and dash typography are normalized for HTML; the future code-release sentence is omitted. No new scientific slogans or conclusions are introduced.
+
+
+## Problem formulation
+
+The opening standalone success-rate strip is removed; the same measured values remain in the experimental results. The new task section uses `sections/teaser.tex` (task and demonstrated starting grasp), `sections/introduction.tex` (meaning of functional grasp), and `sections/problem.tex` (demonstration endpoint, final holding interval, observations, action targets, object identity, and absence of reference/phase/goal inputs). Continuous clauses are presented with sentence-initial capitalization; symbols are rendered as HTML and manuscript-internal section cross-references are omitted. No arbitrary-start, unseen-object, autonomous-pickup, or actual-tool-use capability is added.
