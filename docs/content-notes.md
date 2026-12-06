@@ -25,15 +25,19 @@ Real-world evaluation uses ten trials per tool: 60 trials in total. In-domain ab
 
 The website is public-facing. The manuscript files and research implementation are intentionally excluded.
 
-## First-screen video excerpts
+## Video placement
 
-The first screen uses four independent 12-second excerpts from the supplied real-robot recordings. Each uses one complete 640 × 360 quadrant, retaining normal forward playback speed. They fill the first viewport in a two-by-two grid (four rows on portrait phones); full recordings remain available in the introduction and Real-world deployment sections. The title and authors appear after the first viewport. Only the method overview remains a static research figure; figure-specific teaser and setup captions are omitted when those figures are replaced by footage. The earlier four-panel montage is retained as an unused asset for existing cached pages.
+Each supplied source recording appears in one location only. The former hero excerpts and montage are unused assets retained for cached older versions of the website.
 
-| Clip | Tool | Source recording | Source quadrant | Excerpt |
-| --- | --- | --- | --- | --- |
-| hero-pliers | Pliers | pliers-reorientation.mp4 | Top left | 12–24 s |
-| hero-marker | Marker | tools-and-slender-objects.mp4 | Bottom left | 0–12 s |
-| hero-phone | Phone | flat-object-reorientation.mp4 | Top right | 2–14 s |
-| hero-spray | Spray bottle | bottle-shaped-object.mp4 | Bottom right | 8–20 s |
+| Location | Source recording |
+| --- | --- |
+| Full-screen opening | tools-and-slender-objects.mp4 |
+| Introduction | flat-object-reorientation.mp4 |
+| Real-world deployment: Pliers | pliers-reorientation.mp4 |
+| Real-world deployment: Spray bottle | bottle-shaped-object.mp4 |
+
+Portrait phones use tools-and-slender-objects-portrait.mp4 in the same opening player. This is a spatial rearrangement of the opening source’s four complete 640 × 360 panels, stacked top-left, top-right, bottom-left, bottom-right. It retains all 29 seconds, frame rate, and normal playback timing; no frames or events are added. Desktop and portrait versions are alternatives in one player, not repeated placements.
+
+The title and authors appear after the first viewport. Only the method overview remains a static research figure; figure-specific teaser and setup captions are omitted when those figures are replaced by footage.
 
 Research copy is quoted from the manuscript’s abstract, introduction, method headings, teaser caption, experimental results, and limitations. Formula markup, capitalization, and dash typography are normalized for HTML; the future code-release sentence is omitted. No new scientific slogans or conclusions are introduced.

@@ -25,10 +25,10 @@ For a portable website-only bundle, run `python3 scripts/build.py`. This creates
 - `index.html`: authors, narrative, initial chart values, and figures.
 - `assets/js/site.js`: the three evaluation datasets, video captions, and interactions. Keep the initial HTML values synchronized with the simulation dataset.
 - `assets/css/style.css`: responsive layout and appearance.
-- `assets/videos/`: the four supplied silent real-world recordings and four separate 12-second excerpts, all with fast-start metadata for playback.
+- `assets/videos/`: the four supplied silent real-world recordings and a portrait-layout version of the opening recording. Older excerpts are retained only for cached page versions.
 - `assets/images/`: video posters and exported research figures.
 
-The first viewport is filled with four independent real-robot excerpts: a borderless two-by-two layout on desktop and landscape screens, and four stacked landscape clips on portrait phones. The title and authors follow on scroll. The introduction and deployment sections use videos; the method overview is the only static research figure on the page. Complete recordings remain selectable in the Real-world deployment section. Off-screen videos pause, and reduced-motion preferences disable automatic playback. The method figure opens in a keyboard-accessible full-size viewer.
+Each of the four supplied recordings appears exactly once: the mixed-tool recording fills the first viewport, the phone recording accompanies the introduction, and the pliers and bottle recordings appear in Real-world deployment. On portrait phones, the opening recording’s four panels are stacked vertically in a single video, preserving the full duration, timing, and all four views. The title and authors follow on scroll. The method overview is the only static research figure. Off-screen videos pause, and reduced-motion preferences disable automatic playback. The method figure opens in a keyboard-accessible full-size viewer.
 
 See [content notes](docs/content-notes.md) and [credits](docs/credits.md).
 

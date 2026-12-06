@@ -21,7 +21,7 @@
   function updateShowcaseControl() {
     const playing = showcaseVideos.some(video => !video.paused);
     showcaseToggle.classList.toggle('is-paused', !playing);
-    showcaseToggle.setAttribute('aria-label', playing ? 'Pause videos' : 'Play videos');
+    showcaseToggle.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
   }
   function syncShowcase() {
     showcaseVideos.forEach(video => {
@@ -51,6 +51,22 @@
   reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches) { showcasePlaying = false; syncShowcase(); }
   });
+  // One opening player uses a portrait rearrangement of the same recording on phones.
+  const openingVideo = document.getElementById('opening-video');
+  const portraitScreen = window.matchMedia('(max-width: 760px) and (orientation: portrait)');
+  function selectOpeningSource() {
+    const source = portraitScreen.matches ? openingVideo.dataset.portraitSrc : openingVideo.dataset.desktopSrc;
+    if (openingVideo.getAttribute('src') === source) return;
+    const time = openingVideo.currentTime;
+    openingVideo.poster = portraitScreen.matches ? openingVideo.dataset.portraitPoster : openingVideo.dataset.desktopPoster;
+    openingVideo.src = source;
+    openingVideo.addEventListener('loadedmetadata', () => {
+      if (Number.isFinite(openingVideo.duration)) openingVideo.currentTime = Math.min(time, openingVideo.duration);
+      syncShowcase();
+    }, {once:true});
+  }
+  portraitScreen.addEventListener('change', selectOpeningSource);
+  selectOpeningSource();
   syncShowcase();
 
   // Inline footage loads only when it is visible and respects manual pause.
@@ -81,7 +97,7 @@
     });
   });
 
-  // Shared keyboard behavior for the demonstration and evaluation tab sets.
+  // Keyboard navigation for the evaluation tabs.
   function keyboardTabs(tabs, activate) {
     tabs.forEach((tab, index) => tab.addEventListener('keydown', event => {
       let next;
@@ -95,72 +111,6 @@
       activate(tabs[next]);
     }));
   }
-
-  const demoTabs = [...document.querySelectorAll('[data-demo]')];
-  const videos = [...document.querySelectorAll('.video-panel video')];
-  let activeVideo = videos[0];
-  const wantsPlayback = new WeakMap(videos.map(v => [v, v.dataset.auto === 'true' && !reducedMotion.matches]));
-  const automaticPauses = new WeakSet();
-  let videoInView = false;
-  let playTimer;
-  const captions = Object.fromEntries(["mixed", "pliers", "flat", "bottle"].map(key => [key, 'FIRE learns functional in-hand reorientation from human demonstrations: a reference-free policy turns a held tool from a demonstrated initial grasp into the functional grasp.']));
-  const pauseAutomatically = video => {
-    if (!video.paused) { automaticPauses.add(video); video.pause(); }
-  };
-  const loadVideo = video => {
-    if (video.dataset.src) { video.preload = 'metadata'; video.src = video.dataset.src; delete video.dataset.src; video.load(); }
-  };
-  const play = video => {
-    loadVideo(video);
-    video.play().catch(() => { /* Native controls remain available when autoplay is blocked. */ });
-  };
-  videos.forEach(video => {
-    video.addEventListener('play', () => wantsPlayback.set(video, true));
-    video.addEventListener('pause', () => {
-      if (automaticPauses.has(video)) automaticPauses.delete(video);
-      else wantsPlayback.set(video, false);
-    });
-    video.addEventListener('ended', () => wantsPlayback.set(video, false));
-  });
-  function chooseDemo(tab) {
-    clearTimeout(playTimer);
-    videos.forEach(pauseAutomatically);
-    demoTabs.forEach(item => {
-      const selected = item === tab;
-      item.setAttribute('aria-selected', String(selected));
-      item.tabIndex = selected ? 0 : -1;
-      document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
-    });
-    activeVideo = document.querySelector(`#${tab.getAttribute('aria-controls')} video`);
-    // Load on selection so native controls, duration, and seeking work before playback.
-    loadVideo(activeVideo);
-    const auto = tab.dataset.demo !== 'bottle' && !reducedMotion.matches;
-    wantsPlayback.set(activeVideo, auto);
-    if (auto && videoInView) play(activeVideo);
-    document.getElementById('demo-caption').textContent = captions[tab.dataset.demo];
-  }
-  demoTabs.forEach(tab => tab.addEventListener('click', () => chooseDemo(tab)));
-  keyboardTabs(demoTabs, chooseDemo);
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(entries => {
-      clearTimeout(playTimer);
-      videoInView = entries[entries.length - 1].isIntersecting;
-      if (videoInView) loadVideo(activeVideo);
-      if (videoInView && wantsPlayback.get(activeVideo) && !document.hidden) {
-        playTimer = setTimeout(() => play(activeVideo), 350);
-      } else videos.forEach(pauseAutomatically);
-    }, { threshold: 0.2 }).observe(document.querySelector('.video-stage'));
-  } else loadVideo(activeVideo);
-  document.addEventListener('visibilitychange', () => {
-    clearTimeout(playTimer);
-    if (document.hidden) videos.forEach(pauseAutomatically);
-    else if (videoInView && wantsPlayback.get(activeVideo)) play(activeVideo);
-  });
-  reducedMotion.addEventListener('change', () => {
-    if (!reducedMotion.matches) return;
-    clearTimeout(playTimer);
-    videos.forEach(video => { wantsPlayback.set(video, false); pauseAutomatically(video); });
-  });
 
   // Values transcribed from the manuscript's comparison and real-world evaluation tables.
   const results = {

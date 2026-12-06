@@ -48,3 +48,11 @@ details.demonstrations{padding:0;margin-top:0;margin-bottom:58px;border-top:1px 
 .deployment-section .demo-tab{justify-content:center;text-align:center;padding:12px 8px;min-height:48px}
 @media(max-width:760px) and (orientation:portrait){.opening-grid{grid-template-columns:1fr;grid-template-rows:repeat(4,minmax(0,1fr))}.opening-controls{right:16px;bottom:16px}.opening-scroll{bottom:16px}.project-intro{padding:42px 0 32px}.project-intro .project-authors{margin-top:22px}.deployment-section .demo-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{.video-opening,.teaser-video,.demonstrations{display:none}.project-intro{padding:20px 0}}
+
+/* Each supplied recording appears once: opening, introduction, and two deployment clips. */
+.opening-film,.opening-film video{width:100%;height:100%}
+.opening-film video{max-width:none;object-fit:cover;object-position:center}
+.deployment-recordings{display:grid;gap:40px}
+.recording-figure video{width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;background:#eee}
+.recording-figure figcaption{margin-top:12px}
+@media(max-width:760px){.deployment-recordings{gap:26px}}
