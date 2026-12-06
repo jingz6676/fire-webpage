@@ -1,6 +1,6 @@
 # FIRE — Functional In-hand Reorientation
 
-Public project website: **https://ai4ce.github.io/FIRE/**
+Public project website: **https://jingz6676.github.io/FIRE/**
 
 This repository contains the project page and its presentation assets only. The research implementation and manuscript are not released here. Do not add paper PDFs, LaTeX sources, checkpoints, training code, or links to private repositories.
 
@@ -28,7 +28,7 @@ For a portable website-only bundle, run `python3 scripts/build.py`. This creates
 - `assets/videos/`: the four supplied silent real-world recordings and four separate 12-second excerpts, all with fast-start metadata for playback.
 - `assets/images/`: video posters and exported research figures.
 
-The first screen presents independent real-robot excerpts in a horizontal strip. Three clips are visible on desktop; phones show one clip at a time with horizontal navigation. Authors follow the videos. The complete recordings remain available in the expandable Real-world deployment section. Off-screen videos pause. Reduced-motion preferences disable automatic playback, and the longest clip requires manual playback. Research figures open in a keyboard-accessible full-size viewer.
+The first viewport is filled with four independent real-robot excerpts: a borderless two-by-two layout on desktop and landscape screens, and four stacked landscape clips on portrait phones. The title and authors follow on scroll. The introduction and deployment sections use videos; the method overview is the only static research figure on the page. Complete recordings remain selectable in the Real-world deployment section. Off-screen videos pause, and reduced-motion preferences disable automatic playback. The method figure opens in a keyboard-accessible full-size viewer.
 
 See [content notes](docs/content-notes.md) and [credits](docs/credits.md).
 

@@ -27,3 +27,24 @@ details.demonstrations{padding:0;margin-top:0;margin-bottom:58px;border-top:1px 
 @media(max-width:380px){.title-block h1{font-size:35px}.project-authors .authors{font-size:12px}.metric-value{font-size:33px}.metric h2{font-size:10px}.metric>p:last-child{font-size:10px}.results-summary{padding:20px 16px}}
 @media(prefers-reduced-motion:reduce){.showcase-strip{scroll-behavior:auto}.showcase-pages span{transition:none}}
 @media print{.hero-showcase{padding:15px 0}.showcase-wrap,.showcase-controls{display:none}.title-block h1{font-size:36px}.project-authors{margin-top:15px}}
+
+/* The opening viewport is entirely real footage; paper details follow on scroll. */
+.video-opening{position:relative;width:100%;height:100vh;height:100svh;background:#fff;overflow:hidden}
+.opening-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:2px;width:100%;height:100%}
+.opening-panel{min-width:0;min-height:0;overflow:hidden}
+.opening-panel video{width:100%;height:100%;max-width:none;object-fit:cover;object-position:center}
+.opening-controls{position:absolute;right:24px;bottom:24px;z-index:2}
+.opening-controls button,.opening-scroll{width:44px;height:44px;display:grid;place-items:center;border:1px solid #ffffff70;border-radius:50%;background:#18151e40;color:white;backdrop-filter:blur(8px);padding:10px}
+.opening-controls button:hover,.opening-scroll:hover{background:#18151e70}
+.opening-controls svg,.opening-scroll svg{width:22px;height:22px}
+.opening-controls .play-icon,.opening-controls .is-paused .pause-icon{display:none}
+.opening-controls .is-paused .play-icon{display:block}
+.opening-scroll{position:absolute;bottom:24px;left:50%;transform:translateX(-50%)}
+.project-intro{text-align:center;padding:68px 0 48px;scroll-margin-top:0}
+.project-intro .project-authors{margin-top:28px}
+.teaser-video video{width:100%;aspect-ratio:16/9;border-radius:8px;background:#eee}
+.teaser-video figcaption{margin-top:15px}
+.deployment-section .demo-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.deployment-section .demo-tab{justify-content:center;text-align:center;padding:12px 8px;min-height:48px}
+@media(max-width:760px) and (orientation:portrait){.opening-grid{grid-template-columns:1fr;grid-template-rows:repeat(4,minmax(0,1fr))}.opening-controls{right:16px;bottom:16px}.opening-scroll{bottom:16px}.project-intro{padding:42px 0 32px}.project-intro .project-authors{margin-top:22px}.deployment-section .demo-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.video-opening,.teaser-video,.demonstrations{display:none}.project-intro{padding:20px 0}}

@@ -14,45 +14,72 @@
   mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-  const strip = document.getElementById('showcase-strip');
   const showcaseVideos = [...document.querySelectorAll('.showcase-video')];
   const showcaseToggle = document.getElementById('showcase-toggle');
   const visibleClips = new Set();
   let showcasePlaying = !reducedMotion.matches;
+  function updateShowcaseControl() {
+    const playing = showcaseVideos.some(video => !video.paused);
+    showcaseToggle.classList.toggle('is-paused', !playing);
+    showcaseToggle.setAttribute('aria-label', playing ? 'Pause videos' : 'Play videos');
+  }
   function syncShowcase() {
-    showcaseToggle.classList.toggle('is-paused', !showcasePlaying);
-    showcaseToggle.setAttribute('aria-label', showcasePlaying ? 'Pause videos' : 'Play videos');
     showcaseVideos.forEach(video => {
       if (showcasePlaying && visibleClips.has(video) && !document.hidden) {
-        if (video.dataset.src) { video.src = video.dataset.src; delete video.dataset.src; }
-        video.play().catch(() => { showcasePlaying = false; syncShowcase(); });
+        video.play().catch(updateShowcaseControl);
       } else video.pause();
     });
+    updateShowcaseControl();
   }
   const clipObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-      if (entry.intersectionRatio >= 0.6) visibleClips.add(entry.target);
+      if (entry.intersectionRatio >= 0.25) visibleClips.add(entry.target);
       else visibleClips.delete(entry.target);
     });
     syncShowcase();
-  }, {threshold:[0,0.6]});
-  showcaseVideos.forEach(video => clipObserver.observe(video));
-  showcaseToggle.addEventListener('click', () => { showcasePlaying = !showcasePlaying; syncShowcase(); });
+  }, {threshold:[0,0.25]});
+  showcaseVideos.forEach(video => {
+    clipObserver.observe(video);
+    video.addEventListener('playing', updateShowcaseControl);
+    video.addEventListener('pause', updateShowcaseControl);
+  });
+  showcaseToggle.addEventListener('click', () => {
+    showcasePlaying = !showcaseVideos.some(video => !video.paused);
+    syncShowcase();
+  });
   document.addEventListener('visibilitychange', syncShowcase);
-  reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) { showcasePlaying = false; syncShowcase(); } });
-  function scrollShowcase(direction) {
-    strip.scrollBy({left: direction * (strip.querySelector('.showcase-card').offsetWidth + 20), behavior: reducedMotion.matches ? 'instant' : 'smooth'});
-  }
-  document.getElementById('showcase-prev').addEventListener('click', () => scrollShowcase(-1));
-  document.getElementById('showcase-next').addEventListener('click', () => scrollShowcase(1));
-  strip.addEventListener('scroll', () => {
-    const end = strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 8;
-    document.getElementById('showcase-prev').disabled = strip.scrollLeft < 8;
-    document.getElementById('showcase-next').disabled = end;
-    document.querySelectorAll('.showcase-pages span').forEach((dot,i) => dot.classList.toggle('is-current', i === (end ? 1 : 0)));
-  }, {passive:true});
-  document.getElementById('showcase-prev').disabled = true;
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) { showcasePlaying = false; syncShowcase(); }
+  });
   syncShowcase();
+
+  // Inline footage loads only when it is visible and respects manual pause.
+  document.querySelectorAll('.inline-video').forEach(video => {
+    let inView = false;
+    let wantsPlayback = !reducedMotion.matches;
+    let automaticPause = false;
+    const sync = () => {
+      if (inView && video.dataset.src) {
+        video.src = video.dataset.src;
+        delete video.dataset.src;
+      }
+      if (inView && wantsPlayback && !document.hidden) video.play().catch(() => {});
+      else if (!video.paused) { automaticPause = true; video.pause(); }
+    };
+    video.addEventListener('play', () => { wantsPlayback = true; });
+    video.addEventListener('pause', () => {
+      if (automaticPause) automaticPause = false;
+      else wantsPlayback = false;
+    });
+    new IntersectionObserver(entries => {
+      inView = entries[0].isIntersecting;
+      sync();
+    }, {threshold:0.2}).observe(video);
+    document.addEventListener('visibilitychange', sync);
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) { wantsPlayback = false; sync(); }
+    });
+  });
 
   // Shared keyboard behavior for the demonstration and evaluation tab sets.
   function keyboardTabs(tabs, activate) {

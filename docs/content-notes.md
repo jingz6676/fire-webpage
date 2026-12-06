@@ -27,7 +27,7 @@ The website is public-facing. The manuscript files and research implementation a
 
 ## First-screen video excerpts
 
-The first screen uses four independent 12-second excerpts from the supplied real-robot recordings. Each uses one complete 640 × 360 quadrant, retaining normal forward playback speed. They appear in a horizontal strip; full recordings remain available in the expandable Real-world deployment section. The earlier four-panel montage is retained as an unused asset for existing cached pages.
+The first screen uses four independent 12-second excerpts from the supplied real-robot recordings. Each uses one complete 640 × 360 quadrant, retaining normal forward playback speed. They fill the first viewport in a two-by-two grid (four rows on portrait phones); full recordings remain available in the introduction and Real-world deployment sections. The title and authors appear after the first viewport. Only the method overview remains a static research figure; figure-specific teaser and setup captions are omitted when those figures are replaced by footage. The earlier four-panel montage is retained as an unused asset for existing cached pages.
 
 | Clip | Tool | Source recording | Source quadrant | Excerpt |
 | --- | --- | --- | --- | --- |
