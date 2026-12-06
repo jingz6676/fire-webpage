@@ -30,7 +30,7 @@ details.demonstrations{padding:0;margin-top:0;margin-bottom:58px;border-top:1px 
 
 /* The opening viewport is entirely real footage; paper details follow on scroll. */
 .video-opening{position:relative;width:100%;height:100vh;height:100svh;background:#fff;overflow:hidden}
-.opening-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:2px;width:100%;height:100%}
+.opening-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:2px;width:100%;height:100%}
 .opening-panel{min-width:0;min-height:0;overflow:hidden}
 .opening-panel video{width:100%;height:100%;max-width:none;object-fit:cover;object-position:center}
 .opening-controls{position:absolute;right:24px;bottom:24px;z-index:2}
@@ -46,12 +46,10 @@ details.demonstrations{padding:0;margin-top:0;margin-bottom:58px;border-top:1px 
 .teaser-video figcaption{margin-top:15px}
 .deployment-section .demo-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
 .deployment-section .demo-tab{justify-content:center;text-align:center;padding:12px 8px;min-height:48px}
-@media(max-width:760px) and (orientation:portrait){.opening-grid{grid-template-columns:1fr;grid-template-rows:repeat(4,minmax(0,1fr))}.opening-controls{right:16px;bottom:16px}.opening-scroll{bottom:16px}.project-intro{padding:42px 0 32px}.project-intro .project-authors{margin-top:22px}.deployment-section .demo-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px) and (orientation:portrait){.opening-controls{right:16px;bottom:16px}.opening-scroll{bottom:16px}.project-intro{padding:42px 0 32px}.project-intro .project-authors{margin-top:22px}.deployment-section .demo-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{.video-opening,.teaser-video,.demonstrations{display:none}.project-intro{padding:20px 0}}
 
-/* Each supplied recording appears once: opening, introduction, and two deployment clips. */
-.opening-film,.opening-film video{width:100%;height:100%}
-.opening-film video{max-width:none;object-fit:cover;object-position:center}
+/* Each original trajectory appears in one location. */
 .deployment-recordings{display:grid;gap:40px}
 .recording-figure video{width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;background:#eee}
 .recording-figure figcaption{margin-top:12px}
@@ -79,3 +77,34 @@ details.demonstrations{padding:0;margin-top:0;margin-bottom:58px;border-top:1px 
 .paper-abstract>p{padding:0 0 26px;font-size:16px;line-height:1.9;color:var(--muted);max-width:960px}
 @media(max-width:900px){.problem-demonstration{grid-template-columns:1.4fr 1fr;gap:26px}.policy-interface{gap:30px}}
 @media(max-width:760px){.problem-heading{margin-bottom:24px}.problem-lead{font-size:17px;line-height:1.75}.problem-demonstration{grid-template-columns:1fr;gap:24px}.problem-goal h3,.policy-interface h3{font-size:25px}.problem-goal p{font-size:15px}.policy-interface{grid-template-columns:1fr;gap:28px;margin-top:28px;padding-top:26px}.paper-abstract{margin-top:28px}.paper-abstract>p{font-size:15px}}
+
+/* Two distinct real rollouts fill the opening, preserving the full hand and tool. */
+.opening-marker video{object-position:56.82% center}
+.opening-wrench video{object-position:52.08% center}
+@media(max-aspect-ratio:8/5){.opening-grid{grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr))}}
+@media(max-aspect-ratio:2/5),(min-aspect-ratio:32/9){.opening-panel video{object-fit:contain;object-position:center}.video-opening{background:#201e22}}
+/* Final generalist recordings use the original simulation frame and timing. */
+.simulation-demonstrations{margin:44px 0 48px}
+.simulation-heading{display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:start;margin-bottom:24px}
+.simulation-heading h3{font:500 28px/1.3 var(--serif)}
+.simulation-heading p{font-size:15px;line-height:1.8;color:var(--muted)}
+.simulation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
+.simulation-grid video{object-fit:contain;background:#ddd9cf}
+.simulation-grid figcaption{margin-top:8px;font-size:14px;color:var(--ink)}
+@media(max-width:760px){.simulation-heading{grid-template-columns:1fr;gap:12px}.simulation-grid{grid-template-columns:1fr;gap:24px}.simulation-demonstrations{margin:28px 0 36px}.simulation-heading h3{font-size:25px}}
+@media(min-aspect-ratio:8/9) and (max-aspect-ratio:8/5){.opening-panel video{object-fit:contain;object-position:center}.video-opening{background:#201e22}}
+@media(min-aspect-ratio:8/5) and (max-aspect-ratio:32/9){.opening-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}.opening-panel video{object-fit:cover}.opening-marker video{object-position:56.82% center}.opening-wrench video{object-position:52.08% center}}
+
+/* Keep the selected motion large; inactive trajectories remain unloaded. */
+.simulation-viewer.is-enhanced{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:24px;align-items:start}
+.simulation-viewer.is-enhanced .simulation-grid{display:block;min-width:0}
+.simulation-viewer.is-enhanced figcaption{display:none}
+.simulation-tools{display:grid;gap:8px}
+.simulation-tools button{background:transparent;border:1px solid transparent;border-radius:7px;text-align:left;padding:15px 20px;color:var(--muted);font-size:14px;line-height:1.5}
+.simulation-tools button:hover{background:#f0edf3;color:var(--ink)}
+.simulation-tools button[aria-selected=true]{background:#fff;border-color:#b4a3c4;color:var(--accent)}
+.grasp-states{display:grid;grid-template-columns:1fr 24px 1fr;gap:10px;align-items:center;margin-top:12px}
+.grasp-states button{font-size:12px;line-height:1.5;background:transparent;border:0;border-top:2px solid var(--line);padding:10px 4px;text-align:left;color:var(--muted)}
+.grasp-states button:hover,.grasp-states button.is-current{color:var(--accent);border-color:var(--accent)}
+.grasp-states svg{width:22px;height:22px;color:#9b90a6}
+@media(max-width:760px){.simulation-viewer.is-enhanced{grid-template-columns:1fr;gap:12px}.simulation-tools{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.simulation-tools button{padding:10px 6px;text-align:center;font-size:12px}.grasp-states{gap:6px}.grasp-states button{font-size:11px}}

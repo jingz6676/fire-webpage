@@ -21,7 +21,7 @@
   function updateShowcaseControl() {
     const playing = showcaseVideos.some(video => !video.paused);
     showcaseToggle.classList.toggle('is-paused', !playing);
-    showcaseToggle.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+    showcaseToggle.setAttribute('aria-label', playing ? 'Pause videos' : 'Play videos');
   }
   function syncShowcase() {
     showcaseVideos.forEach(video => {
@@ -51,23 +51,34 @@
   reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches) { showcasePlaying = false; syncShowcase(); }
   });
-  // One opening player uses a portrait rearrangement of the same recording on phones.
-  const openingVideo = document.getElementById('opening-video');
-  const portraitScreen = window.matchMedia('(max-width: 760px) and (orientation: portrait)');
-  function selectOpeningSource() {
-    const source = portraitScreen.matches ? openingVideo.dataset.portraitSrc : openingVideo.dataset.desktopSrc;
-    if (openingVideo.getAttribute('src') === source) return;
-    const time = openingVideo.currentTime;
-    openingVideo.poster = portraitScreen.matches ? openingVideo.dataset.portraitPoster : openingVideo.dataset.desktopPoster;
-    openingVideo.src = source;
-    openingVideo.addEventListener('loadedmetadata', () => {
-      if (Number.isFinite(openingVideo.duration)) openingVideo.currentTime = Math.min(time, openingVideo.duration);
-      syncShowcase();
-    }, {once:true});
-  }
-  portraitScreen.addEventListener('change', selectOpeningSource);
-  selectOpeningSource();
   syncShowcase();
+
+  // A large simulation player with six manuscript tool labels.
+  const simulationViewer = document.querySelector('.simulation-viewer');
+  const simulationTabs = [...document.querySelectorAll('.simulation-tools [role="tab"]')];
+  const simulationOrientation = window.matchMedia('(max-width: 760px)');
+  function setSimulationOrientation() {
+    document.querySelector('.simulation-tools').setAttribute('aria-orientation', simulationOrientation.matches ? 'horizontal' : 'vertical');
+  }
+  function chooseSimulation(tab) {
+    simulationTabs.forEach(item => {
+      const active = item === tab;
+      item.setAttribute('aria-selected', String(active));
+      item.tabIndex = active ? 0 : -1;
+      const panel = document.getElementById(item.getAttribute('aria-controls'));
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', item.id);
+      panel.tabIndex = 0;
+      panel.hidden = !active;
+    });
+  }
+  simulationViewer.classList.add('is-enhanced');
+  document.querySelector('.simulation-tools').hidden = false;
+  setSimulationOrientation();
+  simulationOrientation.addEventListener('change', setSimulationOrientation);
+  simulationTabs.forEach(tab => tab.addEventListener('click', () => chooseSimulation(tab)));
+  keyboardTabs(simulationTabs, chooseSimulation);
+  chooseSimulation(simulationTabs[0]);
 
   // Inline footage loads only when it is visible and respects manual pause.
   document.querySelectorAll('.inline-video').forEach(video => {
@@ -82,6 +93,7 @@
       if (inView && wantsPlayback && !document.hidden) video.play().catch(() => {});
       else if (!video.paused) { automaticPause = true; video.pause(); }
     };
+    video.addEventListener('inspect-pose', () => { wantsPlayback = false; sync(); });
     video.addEventListener('play', () => { wantsPlayback = true; });
     video.addEventListener('pause', () => {
       if (automaticPause) automaticPause = false;
@@ -97,12 +109,42 @@
     });
   });
 
-  // Keyboard navigation for the evaluation tabs.
+  // The task example can be inspected at its starting and final held poses.
+  const graspVideo = document.querySelector('.teaser-video video');
+  const graspStates = document.querySelector('.grasp-states');
+  graspStates.hidden = false;
+  const graspButtons = [...graspStates.querySelectorAll('button')];
+  function updateGraspState() {
+    graspButtons[0].classList.toggle('is-current', graspVideo.currentTime < 1.5);
+    graspButtons[1].classList.toggle('is-current', graspVideo.currentTime >= 11);
+  }
+  graspButtons.forEach(button => button.addEventListener('click', () => {
+    graspVideo.dispatchEvent(new Event('inspect-pose'));
+    const seek = () => {
+      graspVideo.currentTime = Number(button.dataset.graspTime);
+      graspVideo.pause();
+      updateGraspState();
+    };
+    if (graspVideo.readyState >= 1) seek();
+    else {
+      graspVideo.addEventListener('loadedmetadata', seek, {once:true});
+      graspVideo.preload = 'metadata';
+      if (graspVideo.dataset.src) {
+        graspVideo.src = graspVideo.dataset.src;
+        delete graspVideo.dataset.src;
+      }
+      graspVideo.load();
+    }
+  }));
+  graspVideo.addEventListener('timeupdate', updateGraspState);
+  updateGraspState();
+
+  // Keyboard navigation for tool and evaluation tabs.
   function keyboardTabs(tabs, activate) {
     tabs.forEach((tab, index) => tab.addEventListener('keydown', event => {
       let next;
-      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-      if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === 'ArrowRight' || (event.key === 'ArrowDown' && tab.closest('[aria-orientation="vertical"]'))) next = (index + 1) % tabs.length;
+      if (event.key === 'ArrowLeft' || (event.key === 'ArrowUp' && tab.closest('[aria-orientation="vertical"]'))) next = (index - 1 + tabs.length) % tabs.length;
       if (event.key === 'Home') next = 0;
       if (event.key === 'End') next = tabs.length - 1;
       if (next === undefined) return;

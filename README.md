@@ -23,12 +23,12 @@ For a portable website-only bundle, run `python3 scripts/build.py`. This creates
 ## Update content
 
 - `index.html`: authors, narrative, initial chart values, and figures.
-- `assets/js/site.js`: the three evaluation datasets, video captions, and interactions. Keep the initial HTML values synchronized with the simulation dataset.
+- `assets/js/site.js`: the three evaluation datasets and interactions. Keep the initial HTML values synchronized with the simulation dataset.
 - `assets/css/style.css`: responsive layout and appearance.
-- `assets/videos/`: the four supplied silent real-world recordings and a portrait-layout version of the opening recording. Older excerpts are retained only for cached page versions.
+- `assets/videos/`: five distinct real-robot recordings and six final-generalist simulation recordings. Older mosaics and excerpts are retained only for cached page versions.
 - `assets/images/`: video posters and exported research figures.
 
-Each of the four supplied recordings appears exactly once: the mixed-tool recording fills the first viewport, the phone recording accompanies Problem Formulation, and the pliers and bottle recordings appear in Real-world deployment. On portrait phones, the opening recording’s four panels are stacked vertically in a single video, preserving the full duration, timing, and all four views. The title and authors follow on scroll. The method overview is the only static research figure. Off-screen videos pause, and reduced-motion preferences disable automatic playback. The method figure opens in a keyboard-accessible full-size viewer.
+Each of the eleven source recordings appears exactly once. Two different real-robot recordings fill the opening, the phone recording explains Problem Formulation, six final-generalist simulation recordings share a large player with tool-name tabs in Experimental Results, and two further real-robot recordings appear in Real-world deployment. The opening switches from side-by-side to stacked videos on phones; safe framing retains the hand and object. The phone example has controls to inspect its demonstrated initial grasp and functional grasp. The title and authors follow on scroll. The method overview is the only static research figure. Off-screen videos pause, and reduced-motion preferences disable automatic playback. The method figure opens in a keyboard-accessible full-size viewer.
 
 See [content notes](docs/content-notes.md) and [credits](docs/credits.md).
 
