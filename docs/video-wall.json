@@ -14,8 +14,8 @@
     "gutter": 0
   },
   "output": {
-    "video": "assets/videos/real-wall.mp4",
-    "poster": "assets/images/real-wall.jpg",
+    "video": "assets/videos/real-wall-handoff.mp4",
+    "poster": "assets/images/real-wall-handoff.jpg",
     "width": 1920,
     "height": 1080,
     "fps": 24,
@@ -140,18 +140,18 @@
     {
       "row": 1,
       "column": 2,
-      "recording": "real-wrench-1",
-      "object": "Wrench",
-      "source": "assets/videos/wall-wrench-1.mp4",
-      "drive_id": "1gQ1BeHSy6I3b6CUuhh2THL2J2p18XYGR",
-      "original_name": "扳手1.MP4",
-      "original_recording_duration_s": 26.697433,
+      "recording": "real-marker-1",
+      "object": "Marker",
+      "source": "assets/videos/wall-marker-1.mp4",
+      "drive_id": "1nOpoEoEmx2idmS-IKLilBI1TOeho2DJI",
+      "original_name": "马克笔1.MP4",
+      "original_recording_duration_s": 16.626542,
       "original_recording_interval_s": [
-        11.5,
-        26.4
+        0,
+        13
       ],
-      "source_duration_s": 14.916667,
-      "source_frames": 358,
+      "source_duration_s": 13.0,
+      "source_frames": 312,
       "playback_speed": 1,
       "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available."
     },
@@ -317,5 +317,10 @@
       "playback_speed": 1,
       "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available."
     }
-  ]
+  ],
+  "excluded_lead": {
+    "recording": "real-wrench-1",
+    "drive_id": "1gQ1BeHSy6I3b6CUuhh2THL2J2p18XYGR",
+    "original_name": "扳手1.MP4"
+  }
 }

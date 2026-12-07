@@ -60,7 +60,7 @@ strong { font-weight: 600; }
 .skip-link:focus { transform: none; }
 
 /* Scroll through one real rollout, then reveal sixteen distinct real recordings. */
-.video-opening { --lead-screens: 2.2; --reveal-screens: .6; --wall-screens: 1; --wall-reveal: 0; --scrub-progress: 0; --page-lift: 0; position: relative; width: 100%; background: #c3b49d; }
+.video-opening { --lead-screens: 3; --reveal-screens: .6; --wall-screens: 1; --wall-reveal: 0; --scrub-progress: 0; --page-lift: 0; position: relative; width: 100%; background: #c3b49d; }
 .opening-stage { position: relative; width: 100%; height: 100vh; height: 100svh; overflow: hidden; isolation: isolate; }
 .video-opening.is-enhanced {
   height: calc((var(--lead-screens) + var(--reveal-screens) + var(--wall-screens) + 2) * 100vh);
@@ -442,7 +442,7 @@ strong { font-weight: 600; }
 
 /* Two columns on portrait screens keep sixteen complete, legible video tiles. */
 @media (max-aspect-ratio: 1/1) {
-  .opening-lead video { object-position: calc(44% + 10% * var(--scrub-progress)) 64%; }
+  .opening-lead video { object-position: calc(38% + 7% * var(--scrub-progress)) 64%; }
   .opening-wall { --wall-columns: 2; --wall-rows: 8; }
 }
 

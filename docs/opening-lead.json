@@ -1,0 +1,29 @@
+{
+  "recording": "real-wrench-1",
+  "original_name": "扳手1.MP4",
+  "drive_id": "1gQ1BeHSy6I3b6CUuhh2THL2J2p18XYGR",
+  "description": "Human places and releases the tool, followed by robot reorientation. The same source recording is omitted from the sixteen-video wall.",
+  "source_intervals_s": [
+    [
+      1,
+      5.5
+    ],
+    [
+      12.5,
+      26.5
+    ]
+  ],
+  "edit": "Omit the stationary wait between handoff and reorientation; the handoff and the robot motion each remain continuous. No reversal or synthesized frames.",
+  "output": {
+    "video": "assets/videos/scroll-handoff.mp4",
+    "poster": "assets/images/scroll-handoff.jpg",
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "frames": 444,
+    "duration_s": 18.5,
+    "audio": false,
+    "keyframe_interval": 6
+  },
+  "interaction": "Media time follows native page scroll in either direction; scrolling stops freeze the current frame."
+}

@@ -27,11 +27,11 @@ The website is public-facing. The manuscript files and research implementation a
 
 ## Video placement
 
-The page uses 29 original source recordings: 17 real recordings and 12 final-generalist simulation recordings. The opening combines 16 real recordings in one wall stream after a separate real lead. At the owner’s request, the bottom real-world viewer also makes the same 17 real recordings individually selectable for detailed inspection; these are not additional trials. The lead uses 马克笔1.MP4; the wall uses the other sixteen recordings in the owner's real-video folder. No simulation footage appears in the opening. 马克笔2.MP4 also supplies the requested task photographs; these stills do not represent additional rollouts. Old mosaics and previous web exports remain only for cached page versions and are not embedded alongside the current videos.
+The page uses 29 original source recordings: 17 real recordings and 12 final-generalist simulation recordings. The opening combines 16 real recordings in one wall stream after a separate real lead. At the owner’s request, the bottom real-world viewer also makes the same 17 real recordings individually selectable for detailed inspection; these are not additional trials. The lead uses the human handoff and reorientation in 扳手1.MP4; the wall uses the other sixteen recordings in the owner's real-video folder. No simulation footage appears in the opening. 马克笔2.MP4 also supplies the requested task photographs; these stills do not represent additional rollouts. Old mosaics and previous web exports remain only for cached page versions and are not embedded alongside the current videos.
 
-| Location | Website asset | Original source | Continuous source interval |
+| Location | Website asset | Original source | Source interval(s) |
 | --- | --- | --- | --- |
-| Scroll-controlled lead | scroll-marker.mp4 | 马克笔1.MP4 | 0–13 s |
+| Scroll-controlled lead | scroll-handoff.mp4 | 扳手1.MP4 | 1–5.5 s, then 12.5–26.5 s; stationary wait omitted |
 | Real-robot wall | wall-phone-1.mp4 | 手机1.MP4 | 0–14.4 s |
 | Real-robot wall | wall-phone-2.mp4 | 手机2.MP4 | 1.5–12.4 s |
 | Real-robot wall | wall-phone-3.mp4 | 手机3.MP4 | 1.5–11.5 s |
@@ -39,7 +39,7 @@ The page uses 29 original source recordings: 17 real recordings and 12 final-gen
 | Real-robot wall | wall-marker-2.mp4 | 马克笔2.MP4 | 10.5–27.5 s |
 | Real-robot wall | wall-pliers-1.mp4 | 钳子1.MP4 | 0–16.5 s |
 | Real-robot wall | wall-pliers-2.mp4 | 钳子2.MP4 | 0–13.5 s |
-| Real-robot wall | wall-wrench-1.mp4 | 扳手1.MP4 | 11.5–26.4 s |
+| Real-robot wall | wall-marker-1.mp4 | 马克笔1.MP4 | 0–13 s |
 | Real-robot wall | wall-wrench-2.mp4 | 扳手2.MP4 | 0–25.7 s |
 | Real-robot wall | wall-wrench-3.mp4 | 扳手3.MP4 | 0–13.2 s |
 | Real-robot wall | wall-wrench-4.mp4 | 扳手4.MP4 | 0–18.8 s |
@@ -63,7 +63,7 @@ The page uses 29 original source recordings: 17 real recordings and 12 final-gen
 | Problem Formulation: initial grasp | grasp-initial.jpg | 马克笔2.MP4 | Frame at 3 s |
 | Problem Formulation: functional grasp | grasp-functional.jpg | 马克笔2.MP4 | Frame at 26 s |
 
-Individual real source clips are continuous, silent H.264 excerpts with no synthesized frames or internal temporal joins. The wall composite repeats these excerpts at original speed; shorter tiles loop independently rather than freezing to match the longest tile. The lead is a 1280 × 720, 24 fps export with frequent keyframes for seeking. Its media time is controlled by native page scroll, including reverse scroll; it does not advance automatically. Following FLoRe's scroll structure, the lead uses 2.2 viewport heights of travel (approximately six video seconds per viewport), followed by 0.6 viewport heights of full-screen crossfade and one viewport height holding the fully revealed sixteen-video wall. The article then rises over the still-pinned wall. The lead never shrinks to a floating window. Phase lengths are shared CSS variables, and seeking targets frame centers with one outstanding seek at a time. No easing timer advances the lead or scrolls the page after scrolling stops. A brief decode-only initialization is used when a mobile browser cannot load the first frame of a paused video.
+The individual real gallery and wall source clips are continuous, silent H.264 excerpts with no synthesized frames or internal temporal joins. The opening lead alone omits the stationary interval from 5.5 to 12.5 seconds: it joins the human placement and release to the subsequent uninterrupted robot reorientation from the same recording. No motion is reversed or synthesized; the source map is recorded in `opening-lead.json`. The wall composite repeats these excerpts at original speed; shorter tiles loop independently rather than freezing to match the longest tile. The lead is a 1280 × 720, 24 fps export with frequent keyframes for seeking. Its media time is controlled by native page scroll, including reverse scroll; it does not advance automatically. Following FLoRe's scroll structure, the lead uses 3 viewport heights of travel (approximately six video seconds per viewport), followed by 0.6 viewport heights of full-screen crossfade and one viewport height holding the fully revealed sixteen-video wall. The article then rises over the still-pinned wall. The lead never shrinks to a floating window. Phase lengths are shared CSS variables, and seeking targets frame centers with one outstanding seek at a time. No easing timer advances the lead or scrolls the page after scrolling stops. A brief decode-only initialization is used when a mobile browser cannot load the first frame of a paused video.
 
 Media loads only when its part of the opening is visible or approaching. Opening the page directly at an article anchor does not download the lead or the combined wall video; returning to the opening attaches them when needed. If lead loading fails, the long scroll collapses to the wall without leaving the visitor beyond the content. Reduced motion also removes the long scroll and leaves the lead under native playback controls.
 
