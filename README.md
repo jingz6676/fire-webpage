@@ -32,7 +32,7 @@ Each of the ten video recordings appears exactly once. Two different real-robot 
 
 See [content notes](docs/content-notes.md) and [credits](docs/credits.md).
 
-Research headings, paragraphs, and captions use manuscript sentences or labels, with only LaTeX rendering and typographic normalization. Visible navigation and interface labels also use manuscript terms. Playback and navigation controls use icons; accessible non-visible labels explain their functions. Authors and their six affiliation entries follow the project owner’s supplied information. The last four authors carry a small envelope as corresponding authors. Typography uses the locally hosted Inter family. The manuscript’s future code-release sentence is omitted.
+Research headings, paragraphs, and captions use manuscript sentences or labels, with only LaTeX rendering and typographic normalization. Visible navigation and interface labels also use manuscript terms. Playback and navigation controls use icons; accessible non-visible labels explain their functions. Authors and their five affiliation entries follow the project owner’s supplied information. The last four authors carry a small envelope as corresponding authors. Typography uses the locally hosted Inter family. The manuscript’s future code-release sentence is omitted.
 
 
 The opening success-rate strip is omitted. Problem Formulation precedes the method, using the manuscript’s task definition, functional-grasp definition, holding criterion, and policy interface. The abstract is always visible after the author and affiliation block. Quantitative results remain in Experimental Results with the simulation, sim-to-sim, and real-world selectors.

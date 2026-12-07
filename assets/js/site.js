@@ -125,9 +125,9 @@
 
   // Values transcribed from the manuscript's comparison and real-world evaluation tables.
   const results = {
-    sim: { name: 'Isaac Lab', values: [99.9, 100, 90.7, 99.2, 92.8, 100], mean: 97.1, baseline: 76.2, context: 'Evaluation in simulation.', note: 'We report mean success rates across objects, averaging demonstrations within each object.' },
-    transfer: { name: 'MuJoCo', values: [93.3, 67.4, 72.1, 67.5, 85.4, 95.2], mean: 80.1, baseline: 62.5, context: 'sim-to-sim transferability', note: 'All policies are trained in Isaac Lab with physics randomization and external perturbations, and evaluated in both Isaac Lab and MuJoCo to assess sim-to-sim transferability.' },
-    real: { name: 'Real-world deployment', values: [100, 50, 40, 70, 80, 90], mean: 71.7, baseline: 36.7, context: 'conducting ten trials per object.', note: 'We deploy a single unified FIRE policy trained entirely in simulation on the real robot without real-world training data or fine-tuning, conducting ten trials per object.' }
+    sim: { name: 'Isaac Lab', values: [99.9, 100, 90.7, 99.2, 92.8, 100], mean: 97.1, baseline: 76.2, note: 'We report mean success rates across objects, averaging demonstrations within each object.' },
+    transfer: { name: 'MuJoCo', values: [93.3, 67.4, 72.1, 67.5, 85.4, 95.2], mean: 80.1, baseline: 62.5, note: 'All policies are trained in Isaac Lab with physics randomization and external perturbations, and evaluated in both Isaac Lab and MuJoCo to assess sim-to-sim transferability.' },
+    real: { name: 'Real-world deployment', values: [100, 50, 40, 70, 80, 90], mean: 71.7, baseline: 36.7, note: 'We deploy a single unified FIRE policy trained entirely in simulation on the real robot without real-world training data or fine-tuning, conducting ten trials per object.' }
   };
   const settingTabs = [...document.querySelectorAll('[data-setting]')];
   function chooseSetting(tab) {
@@ -139,10 +139,9 @@
       row.querySelector('.bar-fill').style.setProperty('--value', `${data.values[index]}%`);
       row.querySelector('.bar-value').textContent = `${data.values[index].toFixed(1)}%`;
     });
-    const total = document.getElementById('result-total');
-    total.replaceChildren(document.createTextNode(data.mean.toFixed(1)), Object.assign(document.createElement('span'), {textContent: '%'}));
-    document.getElementById('baseline-total').textContent = `${data.baseline.toFixed(1)}%`;
-    document.getElementById('result-context').textContent = data.context;
+    [['result-total', data.mean], ['baseline-total', data.baseline]].forEach(([id, value]) => {
+      document.getElementById(id).replaceChildren(document.createTextNode(value.toFixed(1)), Object.assign(document.createElement('span'), {textContent: '%'}));
+    });
     document.getElementById('results-description').textContent = data.note;
   }
   settingTabs.forEach(tab => tab.addEventListener('click', () => chooseSetting(tab)));

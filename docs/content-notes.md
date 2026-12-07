@@ -1,6 +1,6 @@
 # Content notes
 
-The page was checked against the project manuscript on 6 December 2026. The author order and six affiliation entries are supplied by the project owner. The last four authors—Jitendra Malik, Haozhi Qi, Chen Feng, and Jing Zhang—are corresponding authors, marked by an outlined envelope as requested. No email addresses or equal-contribution designations are inferred.
+The page was checked against the project manuscript on 6 December 2026. The author order and five affiliation entries are supplied by the project owner. The last four authors—Jitendra Malik, Haozhi Qi, Chen Feng, and Jing Zhang—are corresponding authors, marked by an outlined envelope as requested. No email addresses or equal-contribution designations are inferred.
 
 ## Evaluation data
 
@@ -69,21 +69,20 @@ Six final-generalist simulation recordings share a large viewing area, with tool
 | Sihang Li | 1 | |
 | Jiashu Yu | 1 | |
 | Yuhao Gao | 1 | |
-| Shengtao Yao | 2 | |
-| Yining Zheng | 3 | |
+| Shengtao Yao | 1 | |
+| Yining Zheng | 2 | |
 | Boyuan An | 1 | |
-| Hongyi Chen | 4 | |
+| Hongyi Chen | 3 | |
 | Zeyu Jiang | 1 | |
-| Jitendra Malik | 5 | Yes |
-| Haozhi Qi | 6 | Yes |
+| Jitendra Malik | 4 | Yes |
+| Haozhi Qi | 5 | Yes |
 | Chen Feng | 1 | Yes |
 | Jing Zhang | 1 | Yes |
 
 1. New York University
-2. New York University, Department of Computer Science
-3. Columbia University
-4. CMU
-5. University of California, Berkeley
-6. University of Chicago
+2. Columbia University
+3. CMU
+4. University of California, Berkeley
+5. University of Chicago
 
-The affiliation mapping comes from the project owner's supplied author listing on 6 December 2026. The corresponding-author designation comes from the owner's accompanying instruction.
+The affiliation mapping comes from the project owner's supplied author listing on 6 December 2026. The corresponding-author designation comes from the owner's accompanying instruction. At the owner's request, NYU and its Department of Computer Science are consolidated into one New York University entry, with all affiliation numbers updated accordingly.
