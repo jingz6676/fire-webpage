@@ -15,102 +15,171 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
   const opening = document.querySelector('.video-opening');
-  const showcaseVideos = [...opening.querySelectorAll('.showcase-video')];
-  const leadVideo = showcaseVideos[0];
+  const openingStage = opening.querySelector('.opening-stage');
+  const leadVideo = document.getElementById('opening-lead');
+  const wall = opening.querySelector('.opening-wall');
+  const wallVideos = [...opening.querySelectorAll('.wall-video')];
   const showcaseToggle = document.getElementById('showcase-toggle');
-  const visibleClips = new Set();
-  let showcasePlaying = !reducedMotion.matches;
-  let introActive = !reducedMotion.matches && showcaseVideos.length > 1;
-  let introPlayed = 0;
-  let previousIntroTime = null;
-  let introFrame = null;
-  opening.classList.add(introActive ? 'is-intro' : 'is-expanded');
-  // Fetch the other openings while the lead plays, without starting hidden clips.
-  showcaseVideos.slice(1).forEach(video => { video.preload = 'auto'; });
+  const openingProgress = document.getElementById('opening-progress');
+  const frameDuration = 1 / 24;
+  const clamp = value => Math.max(0, Math.min(1, value));
+  let openingFrame = null;
+  let targetTime = 0;
+  let seekPending = false;
+  let wallLoaded = false;
+  let wallVisible = false;
+  let stageInView = false;
+  let leadFailed = Boolean(leadVideo.error);
+  let wallPlaybackRequested = !reducedMotion.matches;
+  const wallStarting = new WeakSet();
+  const wallBlocked = new WeakSet();
 
-  function canPlayShowcase(video) {
-    return showcasePlaying && visibleClips.has(video) && !document.hidden &&
-      (!introActive || video === leadVideo);
+  // Native scrolling is the clock. There is no autoplay, inertia, or idle timer
+  // advancing the lead; a completed seek only catches the latest scroll target.
+  function seekLead() {
+    if (reducedMotion.matches || leadFailed || document.hidden || seekPending || leadVideo.seeking || leadVideo.readyState < 1) return;
+    if (Math.abs(leadVideo.currentTime - targetTime) < frameDuration / 2) return;
+    seekPending = true;
+    try {
+      leadVideo.currentTime = targetTime;
+    } catch {
+      seekPending = false;
+    }
+  }
+  leadVideo.addEventListener('seeked', () => {
+    seekPending = false;
+    seekLead();
+  });
+  leadVideo.addEventListener('play', () => {
+    if (!reducedMotion.matches && !leadFailed) leadVideo.pause();
+  });
+
+  function loadWall() {
+    if (wallLoaded) return;
+    wallLoaded = true;
+    wallVideos.forEach(video => {
+      video.muted = true;
+      video.loop = true;
+      video.preload = 'auto';
+      if (video.dataset.src) {
+        video.src = video.dataset.src;
+        delete video.dataset.src;
+      }
+      video.load();
+    });
+  }
+  function canPlayWall() {
+    return wallVisible && stageInView && wallPlaybackRequested && !document.hidden;
   }
   function updateShowcaseControl() {
-    const playing = showcaseVideos.some(video => !video.paused);
-    showcaseToggle.classList.toggle('is-paused', !playing);
-    showcaseToggle.setAttribute('aria-label', playing ? 'Pause videos' : 'Play videos');
+    const requested = wallPlaybackRequested && wallVisible && !wallVideos.every(video => wallBlocked.has(video));
+    showcaseToggle.classList.toggle('is-paused', !requested);
+    showcaseToggle.setAttribute('aria-label', requested ? 'Pause videos' : 'Play videos');
   }
-  function syncShowcase() {
-    if (!canPlayShowcase(leadVideo)) previousIntroTime = null;
-    showcaseVideos.forEach(video => {
-      if (canPlayShowcase(video)) {
-        video.play().catch(updateShowcaseControl);
-      } else video.pause();
+  function syncWall() {
+    const play = canPlayWall();
+    if (play) loadWall();
+    wallVideos.forEach(video => {
+      if (!play) {
+        if (!video.paused) video.pause();
+      } else if (video.paused && !wallStarting.has(video) && !wallBlocked.has(video)) {
+        wallStarting.add(video);
+        video.play().catch(error => {
+          // A browser may require a gesture before allowing simultaneous media.
+          // The visible play control retries all clips with that gesture.
+          if (error.name !== 'AbortError' && canPlayWall()) wallBlocked.add(video);
+        }).finally(() => {
+          wallStarting.delete(video);
+          if (!canPlayWall()) video.pause();
+          else if (video.paused && !wallBlocked.has(video)) scheduleOpening();
+          if (wallVideos.every(item => item.paused && !wallStarting.has(item))) {
+            showcaseToggle.classList.add('is-paused');
+            showcaseToggle.setAttribute('aria-label', 'Play videos');
+          }
+        });
+      }
     });
     updateShowcaseControl();
   }
-  function expandShowcase() {
-    if (!introActive) return;
-    introActive = false;
-    previousIntroTime = null;
-    if (introFrame !== null) leadVideo.cancelVideoFrameCallback?.(introFrame);
-    introFrame = null;
-    // Start the remaining visible clips before their CSS fade-in begins.
-    syncShowcase();
-    opening.classList.remove('is-intro');
-    opening.classList.add('is-expanded');
+
+  function updateOpening() {
+    openingFrame = null;
+    const rect = opening.getBoundingClientRect();
+    const shortStory = reducedMotion.matches || leadFailed;
+    const playbackRect = (shortStory ? wall : openingStage).getBoundingClientRect();
+    stageInView = playbackRect.bottom > 0 && playbackRect.top < window.innerHeight;
+    const travel = Math.max(1, opening.offsetHeight - openingStage.offsetHeight);
+    const progress = shortStory ? 1 : clamp(-rect.top / travel);
+    const scrubProgress = clamp(progress / 0.8);
+    const wallReveal = shortStory ? 1 : clamp((progress - 0.8) / 0.14);
+    wallVisible = wallReveal > 0.05;
+    opening.style.setProperty('--wall-reveal', String(wallReveal));
+    opening.style.setProperty('--scrub-progress', String(scrubProgress));
+    opening.classList.toggle('is-wall-visible', wallVisible);
+    wall.setAttribute('aria-hidden', String(!wallVisible));
+    showcaseToggle.hidden = !wallVisible;
+    if (openingProgress) {
+      openingProgress.hidden = shortStory || wallReveal === 1;
+      openingProgress.setAttribute('aria-valuenow', String(Math.round(scrubProgress * 100)));
+    }
+    if (!shortStory && Number.isFinite(leadVideo.duration) && leadVideo.duration > 0) {
+      const end = Math.max(0, leadVideo.duration - frameDuration);
+      targetTime = Math.min(end, Math.floor(scrubProgress * end / frameDuration) * frameDuration);
+      seekLead();
+    }
+    // Leave the first half of the scroll for the lead's download and decoding.
+    // Reduced-motion visitors get static posters until they explicitly play.
+    if ((!shortStory && progress > 0.5) || (shortStory && wallPlaybackRequested)) loadWall();
+    syncWall();
   }
-  function recordIntroProgress(mediaTime) {
-    if (!introActive) return;
-    if (canPlayShowcase(leadVideo) && !leadVideo.paused && !leadVideo.seeking) {
-      if (previousIntroTime !== null) {
-        let delta = mediaTime - previousIntroTime;
-        if (delta < 0 && leadVideo.loop && Number.isFinite(leadVideo.duration)) delta += leadVideo.duration;
-        // A seek or a long discontinuity is not time spent showing the motion.
-        if (delta > 0 && delta < 1) introPlayed += delta;
-      }
-      previousIntroTime = mediaTime;
-      if (introPlayed >= 3.5) expandShowcase();
-    } else previousIntroTime = null;
+  function scheduleOpening() {
+    if (openingFrame === null) openingFrame = requestAnimationFrame(updateOpening);
   }
-  function onIntroFrame(_now, metadata) {
-    introFrame = null;
-    recordIntroProgress(metadata.mediaTime);
-    if (introActive) introFrame = leadVideo.requestVideoFrameCallback(onIntroFrame);
+  function setOpeningMode() {
+    const shortStory = reducedMotion.matches || leadFailed;
+    opening.classList.toggle('is-enhanced', !shortStory);
+    opening.classList.toggle('is-reduced-motion', reducedMotion.matches);
+    opening.classList.toggle('is-fallback', leadFailed);
+    leadVideo.controls = reducedMotion.matches && !leadFailed;
+    leadVideo.autoplay = false;
+    leadVideo.loop = false;
+    leadVideo.pause();
+    scheduleOpening();
   }
-  if (introActive && leadVideo.requestVideoFrameCallback) {
-    introFrame = leadVideo.requestVideoFrameCallback(onIntroFrame);
-  } else {
-    leadVideo.addEventListener('timeupdate', () => recordIntroProgress(leadVideo.currentTime));
-  }
-  ['pause', 'waiting', 'seeking', 'emptied'].forEach(event => {
-    leadVideo.addEventListener(event, () => { previousIntroTime = null; });
-  });
-  const clipObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.intersectionRatio >= 0.25) visibleClips.add(entry.target);
-      else visibleClips.delete(entry.target);
-    });
-    syncShowcase();
-  }, {threshold:[0,0.25]});
-  showcaseVideos.forEach(video => {
-    clipObserver.observe(video);
+
+  wallVideos.forEach(video => {
     video.addEventListener('playing', () => {
-      if (!canPlayShowcase(video)) video.pause();
-      updateShowcaseControl();
+      if (!canPlayWall()) video.pause();
+      else updateShowcaseControl();
     });
-    video.addEventListener('pause', updateShowcaseControl);
   });
   showcaseToggle.addEventListener('click', () => {
-    showcasePlaying = !showcaseVideos.some(video => !video.paused);
-    syncShowcase();
+    const hasPlayback = wallVideos.some(video => !video.paused || wallStarting.has(video));
+    wallPlaybackRequested = !hasPlayback;
+    wallVideos.forEach(video => wallBlocked.delete(video));
+    syncWall();
   });
-  document.addEventListener('visibilitychange', syncShowcase);
+  leadVideo.addEventListener('loadedmetadata', scheduleOpening);
+  leadVideo.addEventListener('loadeddata', scheduleOpening);
+  leadVideo.addEventListener('error', () => {
+    leadFailed = true;
+    setOpeningMode();
+  });
+  window.addEventListener('scroll', scheduleOpening, {passive: true});
+  window.addEventListener('resize', scheduleOpening, {passive: true});
+  window.addEventListener('pageshow', scheduleOpening);
+  window.addEventListener('pagehide', () => wallVideos.forEach(video => video.pause()));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      wallVideos.forEach(video => video.pause());
+      leadVideo.pause();
+    } else scheduleOpening();
+  });
   reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches) {
-      showcasePlaying = false;
-      expandShowcase();
-      syncShowcase();
-    }
+    if (reducedMotion.matches) wallPlaybackRequested = false;
+    setOpeningMode();
   });
-  syncShowcase();
+  setOpeningMode();
 
   // Each viewer has its own object tabs and optional recording choices.
   function enhanceRecordingTabs(tabList) {
@@ -192,6 +261,7 @@
   const settingTabs = [...document.querySelectorAll('[data-setting]')];
   function chooseSetting(tab) {
     const data = results[tab.dataset.setting];
+    document.getElementById('real-setup').hidden = tab.dataset.setting !== 'real';
     settingTabs.forEach(item => { item.setAttribute('aria-selected', String(item === tab)); item.tabIndex = item === tab ? 0 : -1; });
     document.getElementById('results-panel').setAttribute('aria-labelledby', tab.id);
     document.getElementById('setting-name').textContent = data.name;

@@ -12,7 +12,8 @@
   --math: Georgia, "Times New Roman", serif;
   --width: 1160px;
   scroll-behavior: smooth;
-  scroll-padding-top: 92px;
+  --nav-offset: 92px;
+  scroll-padding-top: var(--nav-offset);
 }
 
 * { box-sizing: border-box; }
@@ -58,26 +59,20 @@ strong { font-weight: 600; }
 }
 .skip-link:focus { transform: none; }
 
-/* Start with one complete frame, then reveal four distinct real recordings. */
-.video-opening { position: relative; width: 100%; height: 100vh; height: 100svh; overflow: hidden; background: #17151a; }
-.opening-grid { position: relative; width: 100%; height: 100%; }
-.opening-panel {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: calc(50% - 2px);
-  height: calc(50% - 2px);
-  overflow: hidden;
-  background: #17151a;
-}
-.video-opening.is-expanded .opening-panel { transition: width 1.05s cubic-bezier(.22, 1, .36, 1), height 1.05s cubic-bezier(.22, 1, .36, 1), opacity .85s ease .2s; }
-.opening-panel:nth-child(2), .opening-panel:nth-child(4) { left: calc(50% + 2px); }
-.opening-panel:nth-child(3), .opening-panel:nth-child(4) { top: calc(50% + 2px); }
-.opening-panel:first-child { z-index: 1; }
-.opening-panel video { width: 100%; height: 100%; max-width: none; object-fit: contain; object-position: center; }
-.video-opening.is-intro .opening-panel:first-child { width: 100%; height: 100%; }
-.video-opening.is-intro .opening-panel:not(:first-child) { opacity: 0; pointer-events: none; }
-.opening-controls { position: absolute; right: 24px; bottom: 24px; z-index: 2; }
+/* Scroll through one real rollout, then reveal sixteen distinct real recordings. */
+.video-opening { --wall-reveal: 0; --scrub-progress: 0; position: relative; width: 100%; background: #c3b49d; }
+.opening-stage { position: relative; width: 100%; height: 100vh; height: 100svh; overflow: hidden; isolation: isolate; }
+.video-opening.is-enhanced { height: 600vh; height: 600svh; }
+.is-enhanced .opening-stage { position: sticky; top: 0; }
+.opening-lead { position: absolute; inset: 0; z-index: 1; overflow: hidden; opacity: clamp(0, calc(5 - 5 * var(--wall-reveal)), 1); transform: scale(calc(1 - .78 * var(--wall-reveal))); pointer-events: none; }
+.opening-lead video { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 56.82% 64%; }
+.opening-wall { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 2px; opacity: 1; transform: scale(calc(1.12 - .12 * var(--wall-reveal))); }
+.wall-panel { overflow: hidden; min-width: 0; min-height: 0; }
+.wall-video { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center 64%; }
+.opening-wall-anchor { position: absolute; top: calc(100% - 130svh); width: 1px; height: 1px; scroll-margin-top: calc(-1 * var(--nav-offset)); pointer-events: none; }
+.opening-progress { position: absolute; z-index: 3; bottom: 0; left: 0; right: 0; height: 3px; background: #ffffff40; opacity: calc(1 - var(--wall-reveal)); }
+.opening-progress span { display: block; width: 100%; height: 100%; background: #d3b1ff; transform: scaleX(var(--scrub-progress)); transform-origin: left; }
+.opening-controls { position: absolute; right: 24px; bottom: 24px; z-index: 3; }
 .opening-controls button, .opening-scroll {
   display: grid;
   place-items: center;
@@ -95,7 +90,15 @@ strong { font-weight: 600; }
 .opening-controls svg, .opening-scroll svg { width: 22px; height: 22px; }
 .opening-controls .play-icon, .opening-controls .is-paused .pause-icon { display: none; }
 .opening-controls .is-paused .play-icon { display: block; }
-.opening-scroll { position: absolute; z-index: 2; bottom: 24px; left: 50%; transform: translateX(-50%); }
+.opening-scroll { position: absolute; z-index: 3; bottom: 24px; left: 50%; transform: translateX(-50%); }
+/* Without scroll enhancement, keep both parts reachable with native controls. */
+.video-opening:not(.is-enhanced) .opening-stage { height: auto; display: flex; flex-direction: column; }
+.video-opening:not(.is-enhanced) .opening-lead { position: relative; order: -1; opacity: 1; transform: none; aspect-ratio: 16 / 9; pointer-events: auto; }
+.video-opening:not(.is-enhanced) .opening-wall { position: relative; height: 100svh; opacity: 1; transform: none; }
+.video-opening:not(.is-enhanced) .opening-wall-anchor { top: 56.25vw; }
+.video-opening:not(.is-enhanced) .opening-progress, .video-opening:not(.is-enhanced) .opening-scroll { display: none; }
+.video-opening.is-fallback .opening-lead { display: none; }
+.video-opening.is-fallback .opening-wall-anchor { top: 0; }
 
 /* Navigation begins below the opening, then stays available while reading. */
 .site-header {
@@ -324,7 +327,7 @@ strong { font-weight: 600; }
 }
 
 @media (max-width: 760px) {
-  :root { scroll-padding-top: 80px; }
+  :root { --nav-offset: 80px; }
   body { font-size: 16px; }
   .wrap { width: calc(100% - 40px); }
   .header-inner { width: calc(100% - 40px); height: 60px; }
@@ -416,20 +419,10 @@ strong { font-weight: 600; }
   .result-total { font-size: 32px; }
 }
 
-/* Tall screens give each clip a full-width row and preserve complete frames. */
-@media (max-aspect-ratio: 4/5) {
-  .opening-panel { width: 100%; height: calc(25% - 3px); }
-  .opening-panel:nth-child(2) { left: 0; top: calc(25% + 1px); }
-  .opening-panel:nth-child(3) { top: calc(50% + 2px); }
-  .opening-panel:nth-child(4) { left: 0; top: calc(75% + 3px); }
-}
-
-/* Verified framing keeps the hands and tools intact while filling wider screens. */
-@media (min-aspect-ratio: 801/1000) and (max-aspect-ratio: 16/9) {
-  .opening-panel video { object-fit: cover; }
-  .opening-marker video, .opening-spray video { object-position: 56.82% center; }
-  .opening-wrench video { object-position: 52.08% center; }
-  .opening-pliers video { object-position: 42.61% center; }
+/* Two columns on portrait screens keep sixteen complete, legible video tiles. */
+@media (max-aspect-ratio: 1/1) {
+  .opening-lead video { object-position: calc(44% + 10% * var(--scrub-progress)) 64%; }
+  .opening-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -448,3 +441,6 @@ strong { font-weight: 600; }
   .paper-figure, .grasp-figure, .results-panel { break-inside: avoid; }
   .results-panel { grid-template-columns: 1fr 220px; }
 }
+
+.real-setup { margin-top: 12px; }
+.limitations-section .scope-note { margin-top: 0; padding-top: 0; border-top: 0; }

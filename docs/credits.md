@@ -2,7 +2,7 @@
 
 Layout and interaction references requested by the project owner:
 
-- [FLoRe](https://louis-leee.github.io/FLoRe/): restrained typography, a video-led research narrative, and viewport-aware media.
+- [FLoRe](https://louis-leee.github.io/FLoRe/): scroll-position-controlled video, restrained typography, a video-led research narrative, and viewport-aware media. The sixteen-video wall is specific to FIRE.
 - [CRAG](https://ai4ce.github.io/CRAG/): research-page organization and demonstration selection.
 - [GARF](https://ai4ce.github.io/GARF/): concise presentation of methods and experimental results.
 - [DexMimic Anything](https://dexmimicanything.github.io/): a large selected video with tool navigation.
