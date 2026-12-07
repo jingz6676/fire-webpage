@@ -11,8 +11,8 @@
   const imageBase = 'assets/images/pipeline/';
   svg.innerHTML = `
     <title id="pipeline-title">FIRE: Teacher–Specialist–Generalist Pipeline</title>
-    <desc id="pipeline-description">Human Demonstration. Kinematic Retargeting. Stage 1: Residual Teacher. Stage 2: Reference-wise Specialist: Imitate the teacher (DAgger), Refine by RL (PPO). Stage 3: Generalist. Zero-shot Sim-to-real.</desc>
-    <defs><marker id="pi-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#aa9bb9"/></marker></defs>
+    <desc id="pipeline-description">Human Demonstration. Kinematic Retargeting. Stage 1: Residual Teacher. Stage 2: Reference-wise Specialist: Imitate the teacher (DAgger), Refine by RL (PPO). Stage 3: multi-specialist distillation with DAgger: the generalist acts, and the running demonstration’s specialist labels its states. Zero-shot Sim-to-real.</desc>
+    <defs><marker id="pi-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#aa9bb9"/></marker><marker id="pi-observation-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#367f91"/></marker></defs>
     <g class="pi-block" data-block="0">
       <text class="pi-stage" x="104" y="23" text-anchor="middle">HUMAN DEMONSTRATION</text>
       <text class="pi-title" x="104" y="49" text-anchor="middle">MoCap + data glove</text>
@@ -32,11 +32,14 @@
       <text class="pi-title" x="327" y="49" text-anchor="middle">Residual Teacher</text>
       <rect class="pi-frame" x="232" y="70" width="190" height="333" rx="13"/>
       <text data-reveal="1" data-enter=".28" class="pi-label" x="327" y="106" text-anchor="middle"><tspan x="327">Single Teacher</tspan><tspan x="327" dy="22">for All Objects</tspan></text>
+      <text data-reveal="1" data-enter=".28" class="pi-small" x="327" y="153" text-anchor="middle">privileged teacher</text>
       <g data-reveal="1" data-enter=".28" data-lift="10" class="pi-policy" data-policy="teacher"><rect class="pi-box" x="250" y="186" width="86" height="86" rx="12"/><text class="pi-math" x="293" y="239" text-anchor="middle">π<tspan font-size="19" dy="7">T</tspan></text></g>
       <text data-reveal="1" data-enter=".4" class="pi-small" x="370" y="174" text-anchor="middle"><tspan x="370">residual</tspan><tspan x="370" dy="18">action</tspan></text>
       <path data-reveal="1" data-enter=".4" id="pi-residual" class="pi-route" d="M336 229 H374" marker-end="url(#pi-arrow)"/>
       <path data-reveal="1" data-enter="0" id="pi-teacher-in" class="pi-route" d="M204 354 H293 V273" marker-end="url(#pi-arrow)"/>
       <path data-reveal="1" data-enter=".32" id="pi-add-reference" class="pi-route" d="M293 354 H391 V246" marker-end="url(#pi-arrow)"/>
+      <text data-reveal="1" data-enter=".65" class="pi-small" x="327" y="431" text-anchor="middle">simulator state</text>
+      <text data-reveal="1" data-enter=".65" class="pi-small" x="327" y="450" text-anchor="middle">clock · reference frames</text>
       <g data-reveal="1" data-enter=".6"><circle class="pi-box" cx="391" cy="229" r="16"/><path d="M383 229 H399 M391 221 V237" stroke="#7953a5" stroke-width="1.8"/></g>
     </g>
     <g class="pi-block" data-block="2 3">
@@ -50,7 +53,7 @@
       ${[0, 1, 2].map((i) => `<g data-reveal="2" data-enter="${.36 + i * .2}" data-lift="12" class="pi-policy" data-policy="specialist-${i}">
         <rect class="pi-box" x="${490 + i * 103}" y="150" width="76" height="51" rx="7"/>
         <rect class="pi-box" x="${485 + i * 103}" y="156" width="76" height="51" rx="7"/>
-        <text class="pi-math" x="${523 + i * 103}" y="190" text-anchor="middle" style="font-size:25px">E<tspan font-size="15" dy="5">k</tspan><tspan dy="-5">(o)</tspan></text></g>`).join('')}
+        <text class="pi-math" x="${523 + i * 103}" y="190" text-anchor="middle" style="font-size:25px">E<tspan font-size="15" dy="5">k</tspan><tspan dy="-5">(o)</tspan></text><text class="pi-refined-tag" x="${551 + i * 103}" y="169" text-anchor="end">PPO</text></g>`).join('')}
       <text data-reveal="2" data-enter=".77" class="pi-small pi-specialist-caption" x="632" y="229" text-anchor="middle">one specialist per reference</text>
       <g data-reveal="3" data-enter="0"><path id="pi-refine" class="pi-route" d="M480 231 V255" marker-end="url(#pi-arrow)"/></g>
       <g data-reveal="3" data-enter=".13">
@@ -58,26 +61,34 @@
       <text class="pi-label" x="480" y="281"><tspan font-weight="600">2  Refine by RL</tspan> (PPO)</text>
       <rect fill="#fbf5ed" x="574" y="305" width="111" height="69" rx="7"/>
       <path id="pi-motion" class="pi-reference" d="M487 352 C535 352 545 309 589 323 S649 373 696 338 S740 322 775 315"/>
-      <path id="pi-motion-progress" class="pi-reference-progress" d="M487 352 C535 352 545 309 589 323 S649 373 696 338 S740 322 775 315"/>
       <path stroke="#c88736" stroke-width="1.4" stroke-dasharray="3 3" fill="none" d="M583 352 L594 326 M647 317 L660 345 M675 367 L690 342"/>
       <circle class="pi-perturb" cx="583" cy="352" r="4"/><circle class="pi-perturb" cx="647" cy="317" r="4"/><circle class="pi-perturb" cx="675" cy="367" r="4"/>
       <circle fill="#7953a5" cx="487" cy="352" r="5"/><circle class="pi-goal" cx="775" cy="315" r="5"/>
       <text class="pi-small" x="480" y="314">Initial Grasp</text><text class="pi-small" x="792" y="303" text-anchor="end" style="fill:#41835b">Functional Grasp</text>
       <text class="pi-small" x="632" y="391" text-anchor="middle">Perturbed Grasp</text>
       <text class="pi-small" x="632" y="431" text-anchor="middle">reference motion progress</text>
+      <text class="pi-small" x="632" y="450" text-anchor="middle">deployable observation</text>
       </g>
     </g>
     <g class="pi-block" data-block="4">
       <text class="pi-stage" x="920" y="23" text-anchor="middle">STAGE 3</text>
       <text class="pi-title" x="920" y="49" text-anchor="middle">Generalist</text>
       <rect class="pi-frame" x="838" y="70" width="164" height="333" rx="13"/>
-      <g data-reveal="4" data-enter=".29" data-lift="10"><text class="pi-label" x="920" y="110" text-anchor="middle">one policy</text>
-      <text class="pi-small" x="920" y="136" text-anchor="middle"><tspan x="920">For all objects</tspan><tspan x="920" dy="19">&amp; different grasps</tspan></text>
+      <g data-reveal="4" data-enter=".04" data-lift="10"><text class="pi-label" x="920" y="105" text-anchor="middle">one policy</text>
+      <text class="pi-small" x="920" y="130" text-anchor="middle"><tspan x="920">For all objects</tspan><tspan x="920" dy="19">&amp; different grasps</tspan></text>
+      <text class="pi-small" x="920" y="174" text-anchor="middle">DAgger</text>
       <g class="pi-policy" data-policy="generalist"><rect class="pi-box" x="855" y="186" width="130" height="86" rx="12"/>
       <text class="pi-math" x="920" y="238" text-anchor="middle" style="font-size:27px">π<tspan font-size="16" dy="6">θ</tspan><tspan dy="-6">(o, c)</tspan></text></g></g>
       <path id="pi-distill" class="pi-route" d="M806 229 H853" marker-end="url(#pi-arrow)"/>
-      <text data-reveal="4" data-enter="0" class="pi-small" x="829" y="251" text-anchor="middle">distill</text>
-      <text data-reveal="4" data-enter=".79" class="pi-small" x="920" y="330" text-anchor="middle">reference-free</text>
+      <g data-reveal="4" data-enter=".1">
+        <text class="pi-small" x="910" y="298" text-anchor="middle">the generalist acts</text>
+        <path id="pi-act" class="pi-route" d="M977 273 V317" marker-end="url(#pi-arrow)"/>
+        <rect class="pi-state-box" x="855" y="320" width="130" height="42" rx="8"/>
+        <text class="pi-small pi-state-label" x="920" y="346" text-anchor="middle">visited states</text>
+      </g>
+      <text data-reveal="4" data-enter=".84" class="pi-small" x="920" y="388" text-anchor="middle">reference-free</text>
+      <text data-reveal="4" data-enter=".1" class="pi-small" x="920" y="431" text-anchor="middle">deployable observation</text>
+      <text data-reveal="4" data-enter=".1" class="pi-small" x="920" y="450" text-anchor="middle">+ object code</text>
     </g>
     <g class="pi-block" data-block="5">
       <text class="pi-stage" x="1120" y="23" text-anchor="middle">ZERO-SHOT</text>
@@ -100,7 +111,6 @@
   const policies = [...svg.querySelectorAll('[data-policy]')];
   const reveals = [...svg.querySelectorAll('[data-reveal]')];
   const routes = [...svg.querySelectorAll('.pi-route')];
-  const progress = svg.querySelector('#pi-motion-progress');
   const particles = svg.querySelector('#pi-particles');
   const pathCache = new Map();
   const traces = new Map();
@@ -114,7 +124,8 @@
     }
     return pathCache.get(id);
   };
-  // Parallel branches carry action labels, not policy parameters.
+  // DAgger routes distinguish visited observations from action labels.
+  // Only the specialist for the running demonstration labels each state.
   [525, 628, 731].forEach((x, i) => {
     const branch = document.createElementNS(NS, 'path');
     branch.id = `pi-branch-${i}`;
@@ -126,12 +137,19 @@
     distill.setAttribute('d', `M${523 + i * 103} 207 V245 H782 Q807 245 807 229 H854`);
     distill.style.visibility = 'hidden';
     svg.append(distill);
+    const observation = document.createElementNS(NS, 'path');
+    observation.id = `pi-observation-${i}`;
+    observation.setAttribute('d', `M855 341 H819 V122 H${x + 26} V151`);
+    observation.style.visibility = 'hidden';
+    svg.append(observation);
   });
-  [...routes.map((r) => r.id), 'pi-branch-0', 'pi-branch-1', 'pi-branch-2', 'pi-label-0', 'pi-label-1', 'pi-label-2'].forEach((id) => {
+  [...routes.map((r) => r.id), 'pi-branch-0', 'pi-branch-1', 'pi-branch-2', 'pi-label-0', 'pi-label-1', 'pi-label-2', 'pi-observation-0', 'pi-observation-1', 'pi-observation-2'].forEach((id) => {
     const {path, length} = pathData(id);
     const trace = document.createElementNS(NS, 'path');
     trace.setAttribute('d', path.getAttribute('d'));
-    trace.setAttribute('class', 'pi-flow-trace');
+    const observation = id.startsWith('pi-observation-');
+    trace.setAttribute('class', observation ? 'pi-flow-trace pi-observation-trace' : 'pi-flow-trace');
+    trace.setAttribute('marker-end', observation ? 'url(#pi-observation-arrow)' : 'url(#pi-arrow)');
     trace.style.strokeDasharray = String(length);
     traceLayer.append(trace); traces.set(id, trace);
   });
@@ -140,18 +158,15 @@
     packet.innerHTML = '<rect class="pi-token" x="-10" y="-7" width="20" height="14" rx="3"/>';
     particles.append(packet); return packet;
   });
-  const motionDot = document.createElementNS(NS, 'circle');
-  motionDot.setAttribute('r', '8'); motionDot.setAttribute('class', 'pi-token'); particles.append(motionDot);
   const halo = document.createElementNS(NS, 'circle');
   halo.setAttribute('class', 'pi-halo'); particles.append(halo);
-  const durations = [3600, 4200, 4800, 5200, 4700, 7000];
-  const motionLength = pathData('pi-motion').length;
-  const centers = [104, 327, 632, 632, 920, 1118];
+  const durations = [3600, 4200, 4800, 9000, 12000, 7000];
+  const centers = [104, 327, 632, 632, 800, 1118];
   const stageRoutes = [
     ['pi-retarget', 'pi-reference-in'],
     ['pi-teacher-in', 'pi-add-reference', 'pi-residual'],
     ['pi-teacher-out', 'pi-fan'],
-    ['pi-refine'], ['pi-distill'], ['pi-deploy']
+    ['pi-refine'], ['pi-act', 'pi-distill'], ['pi-deploy']
   ];
   let stage = 0, elapsed = 0, previous = 0, frame = 0, visible = false;
   let playing = !motionQuery.matches, inspecting = motionQuery.matches;
@@ -192,13 +207,14 @@
     const packet = packets[packetIndex];
     // The final connector fits between two panel borders, including its packet.
     packet.setAttribute('transform', `translate(${point.x} ${point.y}) scale(${id === 'pi-deploy' ? .6 : 1})`);
+    packet.classList.toggle('is-observation', id.startsWith('pi-observation-'));
     packet.style.opacity = String(Math.min(1, t * 9, (1 - t) * 9));
     packet.style.visibility = 'visible';
   }
   function draw(fraction) {
     packets.forEach((packet) => { packet.style.visibility = 'hidden'; });
-    traces.forEach((trace) => { trace.style.visibility = 'hidden'; });
-    motionDot.style.visibility = 'hidden'; halo.style.visibility = 'hidden';
+    traces.forEach((trace, id) => { trace.style.visibility = 'hidden'; trace.style.opacity = stage === 5 && id !== 'pi-deploy' ? '.4' : '1'; });
+    halo.style.visibility = 'hidden';
     blocks.forEach((block) => {
       const first = Number(block.dataset.block.split(' ')[0]);
       block.style.opacity = String(first > stage ? 0 : first === stage && !inspecting ? ease(fraction / .1) : 1);
@@ -212,8 +228,8 @@
       if (node.dataset.lift) node.setAttribute('transform', `translate(0 ${(1 - amount) * Number(node.dataset.lift)})`);
     });
     // This annotation briefly makes room for the action-label routes underneath it.
-    svg.querySelector('.pi-specialist-caption').style.visibility = stage === 4 ? 'hidden' : stage >= 2 && (stage > 2 || fraction > .77) ? 'visible' : 'hidden';
-    let specialist = -1;
+    svg.querySelector('.pi-specialist-caption').style.visibility = stage >= 4 ? 'hidden' : stage >= 2 && (stage > 2 || fraction > .77) ? 'visible' : 'hidden';
+    let specialist = -1, refinedCount = stage > 3 ? 3 : 0, updating = false;
     if (stage === 0) {
       flow('pi-retarget', .09, .32, fraction);
       flow('pi-reference-in', .43, .65, fraction, 1);
@@ -227,33 +243,59 @@
       specialist = Math.min(2, Math.max(0, Math.floor((fraction - .22) / .2)));
     } else if (stage === 3) {
       flow('pi-refine', .02, .16, fraction);
-      const t = segment(fraction, .23, .87);
-      if (fraction >= .23 && fraction < .9) {
-        const point = pathData('pi-motion').path.getPointAtLength(t * motionLength);
-        motionDot.setAttribute('cx', point.x); motionDot.setAttribute('cy', point.y);
-        motionDot.style.visibility = 'visible';
-      }
+      // Each reference-wise specialist has its own refinement. The static
+      // reference curve is context, not a clock that a deployed actor reads.
+      const sequence = segment(fraction, .23, .91) * 3;
+      specialist = Math.min(2, Math.floor(sequence));
+      refinedCount = Math.floor(sequence);
+      const local = sequence - specialist;
       const perturbations = [[583, 352], [647, 317], [675, 367]];
-      if (fraction >= .24 && fraction < .87) {
-        const [x, y] = perturbations[Math.min(2, Math.floor(t * 3))];
+      if (fraction >= .23 && fraction < .91) {
+        // Pulse the episode starts; do not invent recovery trajectories.
+        const pulse = local * perturbations.length;
+        const [x, y] = perturbations[Math.min(2, Math.floor(pulse))];
         halo.setAttribute('cx', x); halo.setAttribute('cy', y);
-        halo.setAttribute('r', 8 + (t * 3 % 1) * 14);
-        halo.setAttribute('opacity', 1 - (t * 3 % 1) * .7);
+        halo.setAttribute('r', 7 + (pulse % 1) * 12);
+        halo.setAttribute('opacity', 1 - (pulse % 1) * .6);
         halo.style.visibility = 'visible';
       }
-      specialist = 0;
     } else if (stage === 4) {
-      [0, 1, 2].forEach((i) => flow(`pi-label-${i}`, .03 + i * .25, .34 + i * .25, fraction, i));
-      specialist = Math.min(2, Math.floor(fraction * 3));
+      // Three illustrative demonstrations, each with its own DAgger cycle:
+      // the generalist acts -> its visited state -> the matching specialist
+      // labels that state -> update the generalist. No multi-expert voting.
+      const sequence = segment(fraction, .18, .91) * 3;
+      specialist = Math.min(2, Math.floor(sequence));
+      const local = sequence - specialist;
+      if (fraction >= .18) {
+        flow('pi-act', 0, .2, local);
+        flow(`pi-observation-${specialist}`, .22, .56, local, 1);
+        flow(`pi-label-${specialist}`, .58, .87, local, 2);
+        updating = local >= .87;
+      }
     } else {
       flow('pi-deploy', .25, .62, fraction);
     }
     policies.forEach((node) => {
       const name = node.dataset.policy;
       node.classList.toggle('is-active', name === 'teacher' ? stage === 1 : name === 'generalist' ? stage >= 4 : name === `specialist-${specialist}`);
+      node.classList.toggle('is-refined', name.startsWith('specialist-') && Number(name.split('-')[1]) < refinedCount);
+      node.classList.toggle('is-updating', name === 'generalist' && updating);
     });
-    progress.style.strokeDasharray = String(motionLength);
-    progress.style.strokeDashoffset = String(motionLength * (stage < 3 ? 1 : stage === 3 ? 1 - segment(fraction, .23, .87) : 0));
+    // Keep a complete, representative closed loop when paused or at deployment.
+    if ((stage === 4 && fraction >= .91) || stage === 5) {
+      if (stage === 4) traces.forEach((trace) => { trace.style.visibility = 'hidden'; });
+      ['pi-act', 'pi-observation-1', 'pi-label-1'].forEach((id) => {
+        const trace = traces.get(id);
+        trace.style.visibility = 'visible';
+        trace.style.strokeDashoffset = '0';
+      });
+      // A single representative specialist makes the state/label pairing clear.
+      if (stage === 4) {
+        policies.filter((node) => node.dataset.policy.startsWith('specialist-')).forEach((node) => {
+          node.classList.toggle('is-active', node.dataset.policy === 'specialist-1');
+        });
+      }
+    }
     timeline.style.transform = `scaleX(${(stage + fraction) / durations.length})`;
   }
   function sync() {

@@ -13,7 +13,8 @@ All diagram labels and scientific captions come from the FIRE manuscript:
 - Overview figure: Human Demonstration, Kinematic Retargeting, residual teacher,
   reference-wise specialists, DAgger then PPO, generalist, zero-shot sim-to-real.
 - Methodology, Human Demonstration and Retargeting: first animation caption.
-- Abstract: residual-teacher, generalist, and real-world animation captions.
+- Methodology: privileged residual teacher and multi-specialist DAgger captions.
+- Abstract: real-world animation caption.
 - Introduction, TSG paragraph: specialist animation caption.
 - Methodology, Robustness refinement: PPO animation caption.
 - Generalist notation includes the object code, as in the methodology equations;
@@ -24,8 +25,21 @@ from the existing, author-provided overview figure, preserving its image masks.
 They introduce no new research media. Original PDF image objects: human 19,
 mocap 20, references 18, objects 17, real 15.
 
-The moving dots illustrate flow and reference-motion progress. They are not
-experimental measurements, recovery rollouts, or network-parameter transfers.
+The moving packets illustrate actions and observations, never policy parameters.
+The reference curve stays static. Orange pulses mark perturbed episode starts;
+no recovery rollout or measured trajectory is synthesized. Every illustrated
+specialist is highlighted for its own PPO refinement and retains a PPO marker
+before generalist distillation starts.
+
+Generalist DAgger shows one demonstration at a time: the generalist acts,
+its visited observations (blue) go to that demonstration's specialist, and
+that specialist returns action labels (purple) before the generalist is updated.
+The next cycle uses another reference specialist; there is no voting or averaging
+of multiple specialists' labels for the same state. A complete representative
+loop is retained when paused, and dimmed during the deployment chapter.
+Teacher annotations distinguish privileged state/reference/clock inputs from
+the specialists' deployable observations and the generalist's additional object
+code. These labels and the generalist caption use the main Methodology text.
 Specialist stacks represent references, not object-specific policies. The
 animation does not add a generalist PPO phase or connect human motion capture
 to deployment.
@@ -35,8 +49,8 @@ to deployment.
 The six beats cover retargeting, residual teacher, specialist imitation,
 specialist PPO refinement, multi-specialist distillation, and deployment.
 The diagram builds progressively: future stages remain hidden, arrows draw
-from source to destination, and large action-label packets arrive before the
-next policy appears. DAgger and PPO are revealed separately. The final full
+from source to destination. Imitation policies appear as their action-label
+packets arrive; the generalist is present before its own DAgger rollouts begin. DAgger and PPO are revealed separately. The final full
 diagram holds before the next cycle. Select a beat or use Next to see its
 complete representative state while paused. Play restarts that selected beat;
 Restart replays the entire sequence. Animation stops outside the viewport or in a hidden tab.
