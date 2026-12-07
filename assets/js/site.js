@@ -538,7 +538,6 @@
   const settingTabs = [...document.querySelectorAll('[data-setting]')];
   function chooseSetting(tab) {
     const data = results[tab.dataset.setting];
-    document.getElementById('real-setup').hidden = tab.dataset.setting !== 'real';
     settingTabs.forEach(item => { item.setAttribute('aria-selected', String(item === tab)); item.tabIndex = item === tab ? 0 : -1; });
     document.getElementById('results-panel').setAttribute('aria-labelledby', tab.id);
     document.getElementById('setting-name').textContent = data.name;
@@ -606,6 +605,6 @@
     const sectionObserver = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) links.forEach(link => { if (link.hash === `#${entry.target.id}`) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current'); });
     }), { rootMargin: '-15% 0px -65% 0px', threshold: 0 });
-    ['abstract', 'overview', 'method', 'results'].forEach(id => sectionObserver.observe(document.getElementById(id)));
+    ['abstract', 'overview', 'method', 'results', 'real-world'].forEach(id => sectionObserver.observe(document.getElementById(id)));
   }
 })();

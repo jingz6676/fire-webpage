@@ -1,0 +1,501 @@
+{
+  "schema_version": 1,
+  "description": "Individual real-robot recordings for the detailed gallery. The same selected continuous motion excerpts as the opening are shown at their original playback speed and full uncropped frame. Reused HD files retain their existing frame rates; new files are 1280x720 H.264 yuv420p at 24 fps, silent, faststart, CRF23 veryfast/zerolatency.",
+  "objects": [
+    {
+      "id": "phone",
+      "label": "Phone",
+      "takes": 4
+    },
+    {
+      "id": "marker",
+      "label": "Marker",
+      "takes": 2
+    },
+    {
+      "id": "pliers",
+      "label": "Pliers",
+      "takes": 2
+    },
+    {
+      "id": "wrench",
+      "label": "Wrench",
+      "takes": 5
+    },
+    {
+      "id": "spray",
+      "label": "Spray bottle",
+      "takes": 4
+    }
+  ],
+  "recording_count": 17,
+  "items": [
+    {
+      "id": "phone-1",
+      "object": "phone",
+      "object_label": "Phone",
+      "take": 1,
+      "video": "assets/videos/real-phone.mp4",
+      "poster": "assets/images/real-phone.jpg",
+      "width": 1280,
+      "height": 720,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "drive_id": "1dTwR9OFCw58EvAIvknqpAUD2VdmhtmWJ",
+      "original_name": "手机1.MP4",
+      "source_interval_s": [
+        0,
+        14.4
+      ],
+      "playback_speed": 1,
+      "crop": null,
+      "reused_existing_asset": true,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available.",
+      "fps": "30000/1001",
+      "duration_s": 14.4144,
+      "bytes": 1235523
+    },
+    {
+      "id": "phone-2",
+      "object": "phone",
+      "object_label": "Phone",
+      "take": 2,
+      "video": "assets/videos/detail-phone-2.mp4",
+      "poster": "assets/images/detail-phone-2.jpg",
+      "width": 1280,
+      "height": 720,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "drive_id": "1VPrzBGMACZQgC3loxdVOPpX_mA66nITv",
+      "original_name": "手机2.MP4",
+      "source_interval_s": [
+        1.5,
+        12.4
+      ],
+      "playback_speed": 1,
+      "crop": null,
+      "reused_existing_asset": false,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available.",
+      "fps": "24/1",
+      "duration_s": 10.916667,
+      "bytes": 1231628
+    },
+    {
+      "id": "phone-3",
+      "object": "phone",
+      "object_label": "Phone",
+      "take": 3,
+      "video": "assets/videos/detail-phone-3.mp4",
+      "poster": "assets/images/detail-phone-3.jpg",
+      "width": 1280,
+      "height": 720,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "drive_id": "1w22PtqPBAGB5lXskfd3fvE3RHQdob0Kc",
+      "original_name": "手机3.MP4",
+      "source_interval_s": [
+        1.5,
+        11.5
+      ],
+      "playback_speed": 1,
+      "crop": null,
+      "reused_existing_asset": false,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available.",
+      "fps": "24/1",
+      "duration_s": 10.0,
+      "bytes": 950316
+    },
+    {
+      "id": "phone-4",
+      "object": "phone",
+      "object_label": "Phone",
+      "take": 4,
+      "video": "assets/videos/detail-phone-4.mp4",
+      "poster": "assets/images/detail-phone-4.jpg",
+      "width": 1280,
+      "height": 720,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "drive_id": "16e2GWIllJR6fe5uEkr_X_ZX2jXRLlU2i",
+      "original_name": "手机4.MP4",
+      "source_interval_s": [
+        4,
+        17.4
+      ],
+      "playback_speed": 1,
+      "crop": null,
+      "reused_existing_asset": false,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available.",
+      "fps": "24/1",
+      "duration_s": 13.416667,
+      "bytes": 1091831
+    },
+    {
+      "id": "marker-1",
+      "object": "marker",
+      "object_label": "Marker",
+      "take": 1,
+      "video": "assets/videos/real-marker.mp4",
+      "poster": "assets/images/real-marker.jpg",
+      "width": 1600,
+      "height": 900,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "drive_id": "1nOpoEoEmx2idmS-IKLilBI1TOeho2DJI",
+      "original_name": "马克笔1.MP4",
+      "source_interval_s": [
+        0,
+        13
+      ],
+      "playback_speed": 1,
+      "crop": null,
+      "reused_existing_asset": true,
+      "note": "Continuous initial-to-final motion excerpt at original speed.",
+      "fps": "30000/1001",
+      "duration_s": 13.013,
+      "bytes": 1949646
+    },
+    {
+      "id": "marker-2",
+      "object": "marker",
+      "object_label": "Marker",
+      "take": 2,
+      "video": "assets/videos/deploy-marker.mp4",
+      "poster": "assets/images/deploy-marker.jpg",
+      "width": 1280,
+      "height": 720,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "drive_id": "1rJvoo1fp8wo8ByZ2SUd6CjCI1RXFqBzT",
+      "original_name": "马克笔2.MP4",
+      "source_interval_s": [
+        10.5,
+        27.5
+      ],
+      "playback_speed": 1,
+      "crop": null,
+      "reused_existing_asset": true,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available.",
+      "fps": "30000/1001",
+      "duration_s": 17.017,
+      "bytes": 1439391
+    },
+    {
+      "id": "pliers-1",
+      "object": "pliers",
+      "object_label": "Pliers",
+      "take": 1,
+      "video": "assets/videos/real-pliers.mp4",
+      "poster": "assets/images/real-pliers.jpg",
+      "width": 1280,
+      "height": 720,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "drive_id": "1qvBEVWOjy7CyqpGxjKvpbyjSnJZ74NIE",
+      "original_name": "钳子1.MP4",
+      "source_interval_s": [
+        0,
+        16.5
+      ],
+      "playback_speed": 1,
+      "crop": null,
+      "reused_existing_asset": true,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available.",
+      "fps": "30000/1001",
+      "duration_s": 16.5165,
+      "bytes": 1068155
+    },
+    {
+      "id": "pliers-2",
+      "object": "pliers",
+      "object_label": "Pliers",
+      "take": 2,
+      "video": "assets/videos/deploy-pliers.mp4",
+      "poster": "assets/images/deploy-pliers.jpg",
+      "width": 1280,
+      "height": 720,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "drive_id": "1sjb8Z100HHR05V56zjNVMp3O1EjJqmfe",
+      "original_name": "钳子2.MP4",
+      "source_interval_s": [
+        0,
+        13.5
+      ],
+      "playback_speed": 1,
+      "crop": null,
+      "reused_existing_asset": true,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available.",
+      "fps": "30000/1001",
+      "duration_s": 13.5135,
+      "bytes": 877914
+    },
+    {
+      "id": "wrench-1",
+      "object": "wrench",
+      "object_label": "Wrench",
+      "take": 1,
+      "video": "assets/videos/deploy-wrench.mp4",
+      "poster": "assets/images/deploy-wrench.jpg",
+      "width": 1280,
+      "height": 720,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "drive_id": "1gQ1BeHSy6I3b6CUuhh2THL2J2p18XYGR",
+      "original_name": "扳手1.MP4",
+      "source_interval_s": [
+        11.5,
+        26.4
+      ],
+      "playback_speed": 1,
+      "crop": null,
+      "reused_existing_asset": true,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available.",
+      "fps": "30000/1001",
+      "duration_s": 14.9149,
+      "bytes": 1229656
+    },
+    {
+      "id": "wrench-2",
+      "object": "wrench",
+      "object_label": "Wrench",
+      "take": 2,
+      "video": "assets/videos/detail-wrench-2.mp4",
+      "poster": "assets/images/detail-wrench-2.jpg",
+      "width": 1280,
+      "height": 720,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "drive_id": "1ck5qH89KXRLqsyz_TRmGEyG1TtunZEca",
+      "original_name": "扳手2.MP4",
+      "source_interval_s": [
+        0,
+        25.7
+      ],
+      "playback_speed": 1,
+      "crop": null,
+      "reused_existing_asset": false,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available.",
+      "fps": "24/1",
+      "duration_s": 25.708333,
+      "bytes": 3093852
+    },
+    {
+      "id": "wrench-3",
+      "object": "wrench",
+      "object_label": "Wrench",
+      "take": 3,
+      "video": "assets/videos/real-wrench.mp4",
+      "poster": "assets/images/real-wrench.jpg",
+      "width": 1600,
+      "height": 900,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "drive_id": "1pb-MlChif_9iB53OkvH8NU69MlRJa-dW",
+      "original_name": "扳手3.MP4",
+      "source_interval_s": [
+        0,
+        13.2
+      ],
+      "playback_speed": 1,
+      "crop": null,
+      "reused_existing_asset": true,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available.",
+      "fps": "30000/1001",
+      "duration_s": 13.2132,
+      "bytes": 1458877
+    },
+    {
+      "id": "wrench-4",
+      "object": "wrench",
+      "object_label": "Wrench",
+      "take": 4,
+      "video": "assets/videos/detail-wrench-4.mp4",
+      "poster": "assets/images/detail-wrench-4.jpg",
+      "width": 1280,
+      "height": 720,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "drive_id": "14mQ0FPoYn_SG1j00PSEx5mM6jjZEj4uK",
+      "original_name": "扳手4.MP4",
+      "source_interval_s": [
+        0,
+        18.8
+      ],
+      "playback_speed": 1,
+      "crop": null,
+      "reused_existing_asset": false,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available.",
+      "fps": "24/1",
+      "duration_s": 18.791667,
+      "bytes": 2296003
+    },
+    {
+      "id": "wrench-5",
+      "object": "wrench",
+      "object_label": "Wrench",
+      "take": 5,
+      "video": "assets/videos/detail-wrench-5.mp4",
+      "poster": "assets/images/detail-wrench-5.jpg",
+      "width": 1280,
+      "height": 720,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "drive_id": "1O7oy_ak6wHjdp3hlq17jo4nPG5s7E2_n",
+      "original_name": "扳手5.MP4",
+      "source_interval_s": [
+        0,
+        16.5
+      ],
+      "playback_speed": 1,
+      "crop": null,
+      "reused_existing_asset": false,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available.",
+      "fps": "24/1",
+      "duration_s": 16.5,
+      "bytes": 1875838
+    },
+    {
+      "id": "spray-1",
+      "object": "spray",
+      "object_label": "Spray bottle",
+      "take": 1,
+      "video": "assets/videos/deploy-spray.mp4",
+      "poster": "assets/images/deploy-spray.jpg",
+      "width": 1280,
+      "height": 720,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "drive_id": "1kLRUlPkcM6ldadXmE5tGbJbDLkkOl8yT",
+      "original_name": "喷雾瓶1.MP4",
+      "source_interval_s": [
+        0,
+        23
+      ],
+      "playback_speed": 1,
+      "crop": null,
+      "reused_existing_asset": true,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available.",
+      "fps": "30000/1001",
+      "duration_s": 23.023,
+      "bytes": 2003841
+    },
+    {
+      "id": "spray-2",
+      "object": "spray",
+      "object_label": "Spray bottle",
+      "take": 2,
+      "video": "assets/videos/detail-spray-2.mp4",
+      "poster": "assets/images/detail-spray-2.jpg",
+      "width": 1280,
+      "height": 720,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "drive_id": "1GoUMsfcEZD7uNS0tjQbJ2bspqttfpdW1",
+      "original_name": "喷雾瓶2.MP4",
+      "source_interval_s": [
+        0,
+        29.4
+      ],
+      "playback_speed": 1,
+      "crop": null,
+      "reused_existing_asset": false,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available.",
+      "fps": "24/1",
+      "duration_s": 29.416667,
+      "bytes": 3463588
+    },
+    {
+      "id": "spray-3",
+      "object": "spray",
+      "object_label": "Spray bottle",
+      "take": 3,
+      "video": "assets/videos/detail-spray-3.mp4",
+      "poster": "assets/images/detail-spray-3.jpg",
+      "width": 1280,
+      "height": 720,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "drive_id": "1aBn4EWTDzmCs9GFl3wGCzrCuL24D5izz",
+      "original_name": "喷雾瓶3.MP4",
+      "source_interval_s": [
+        51.5,
+        63
+      ],
+      "playback_speed": 1,
+      "crop": null,
+      "reused_existing_asset": false,
+      "note": "Final continuous motion excerpt after a long stationary pause; not the entire trial.",
+      "fps": "24/1",
+      "duration_s": 11.5,
+      "bytes": 1021619
+    },
+    {
+      "id": "spray-4",
+      "object": "spray",
+      "object_label": "Spray bottle",
+      "take": 4,
+      "video": "assets/videos/real-spray.mp4",
+      "poster": "assets/images/real-spray.jpg",
+      "width": 1280,
+      "height": 720,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "drive_id": "1JeB_QVbqEG4jFgKemrJS4nwRPrd2H5s3",
+      "original_name": "喷雾瓶4.MP4",
+      "source_interval_s": [
+        1,
+        20
+      ],
+      "playback_speed": 1,
+      "crop": null,
+      "reused_existing_asset": true,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available.",
+      "fps": "30000/1001",
+      "duration_s": 19.019,
+      "bytes": 1460680
+    }
+  ],
+  "validation": {
+    "recordings": 17,
+    "unique_drive_ids": 17,
+    "new_videos_full_decode": "passed for all eight new files",
+    "faststart": "passed for all17 gallery videos",
+    "poster_dimensions": "all at least1280x720",
+    "new_video_bytes": 15024675
+  }
+}

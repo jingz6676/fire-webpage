@@ -389,6 +389,8 @@ strong { font-weight: 600; }
   .recording-grid { grid-template-columns: 1fr; gap: 24px; }
   .recording-viewer.is-enhanced { gap: 14px; }
   .recording-tools button { min-height: 44px; padding: 10px 15px; font-size: 14px; }
+  .real-viewer .recording-tools { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; overflow: visible; }
+  .real-viewer .recording-tools button { min-width: 0; padding: 9px 3px; font-size: 13px; line-height: 1.4; white-space: normal; }
   .results-controls { width: 100%; margin-bottom: 18px; }
   .results-controls button { flex: 1; padding: 10px 6px; font-size: 13px; }
   .results-panel { grid-template-columns: 1fr; }
