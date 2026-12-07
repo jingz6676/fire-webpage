@@ -14,23 +14,75 @@
   mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-  const showcaseVideos = [...document.querySelectorAll('.showcase-video')];
+  const opening = document.querySelector('.video-opening');
+  const showcaseVideos = [...opening.querySelectorAll('.showcase-video')];
+  const leadVideo = showcaseVideos[0];
   const showcaseToggle = document.getElementById('showcase-toggle');
   const visibleClips = new Set();
   let showcasePlaying = !reducedMotion.matches;
+  let introActive = !reducedMotion.matches && showcaseVideos.length > 1;
+  let introPlayed = 0;
+  let previousIntroTime = null;
+  let introFrame = null;
+  opening.classList.add(introActive ? 'is-intro' : 'is-expanded');
+  // Fetch the other openings while the lead plays, without starting hidden clips.
+  showcaseVideos.slice(1).forEach(video => { video.preload = 'auto'; });
+
+  function canPlayShowcase(video) {
+    return showcasePlaying && visibleClips.has(video) && !document.hidden &&
+      (!introActive || video === leadVideo);
+  }
   function updateShowcaseControl() {
     const playing = showcaseVideos.some(video => !video.paused);
     showcaseToggle.classList.toggle('is-paused', !playing);
     showcaseToggle.setAttribute('aria-label', playing ? 'Pause videos' : 'Play videos');
   }
   function syncShowcase() {
+    if (!canPlayShowcase(leadVideo)) previousIntroTime = null;
     showcaseVideos.forEach(video => {
-      if (showcasePlaying && visibleClips.has(video) && !document.hidden) {
+      if (canPlayShowcase(video)) {
         video.play().catch(updateShowcaseControl);
       } else video.pause();
     });
     updateShowcaseControl();
   }
+  function expandShowcase() {
+    if (!introActive) return;
+    introActive = false;
+    previousIntroTime = null;
+    if (introFrame !== null) leadVideo.cancelVideoFrameCallback?.(introFrame);
+    introFrame = null;
+    // Start the remaining visible clips before their CSS fade-in begins.
+    syncShowcase();
+    opening.classList.remove('is-intro');
+    opening.classList.add('is-expanded');
+  }
+  function recordIntroProgress(mediaTime) {
+    if (!introActive) return;
+    if (canPlayShowcase(leadVideo) && !leadVideo.paused && !leadVideo.seeking) {
+      if (previousIntroTime !== null) {
+        let delta = mediaTime - previousIntroTime;
+        if (delta < 0 && leadVideo.loop && Number.isFinite(leadVideo.duration)) delta += leadVideo.duration;
+        // A seek or a long discontinuity is not time spent showing the motion.
+        if (delta > 0 && delta < 1) introPlayed += delta;
+      }
+      previousIntroTime = mediaTime;
+      if (introPlayed >= 3.5) expandShowcase();
+    } else previousIntroTime = null;
+  }
+  function onIntroFrame(_now, metadata) {
+    introFrame = null;
+    recordIntroProgress(metadata.mediaTime);
+    if (introActive) introFrame = leadVideo.requestVideoFrameCallback(onIntroFrame);
+  }
+  if (introActive && leadVideo.requestVideoFrameCallback) {
+    introFrame = leadVideo.requestVideoFrameCallback(onIntroFrame);
+  } else {
+    leadVideo.addEventListener('timeupdate', () => recordIntroProgress(leadVideo.currentTime));
+  }
+  ['pause', 'waiting', 'seeking', 'emptied'].forEach(event => {
+    leadVideo.addEventListener(event, () => { previousIntroTime = null; });
+  });
   const clipObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.intersectionRatio >= 0.25) visibleClips.add(entry.target);
@@ -40,7 +92,10 @@
   }, {threshold:[0,0.25]});
   showcaseVideos.forEach(video => {
     clipObserver.observe(video);
-    video.addEventListener('playing', updateShowcaseControl);
+    video.addEventListener('playing', () => {
+      if (!canPlayShowcase(video)) video.pause();
+      updateShowcaseControl();
+    });
     video.addEventListener('pause', updateShowcaseControl);
   });
   showcaseToggle.addEventListener('click', () => {
@@ -49,7 +104,11 @@
   });
   document.addEventListener('visibilitychange', syncShowcase);
   reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches) { showcasePlaying = false; syncShowcase(); }
+    if (reducedMotion.matches) {
+      showcasePlaying = false;
+      expandShowcase();
+      syncShowcase();
+    }
   });
   syncShowcase();
 

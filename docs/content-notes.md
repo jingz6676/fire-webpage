@@ -35,8 +35,8 @@ Each original source recording appears in one location only. The old four-panel 
 | Opening | real-wrench.mp4 | 扳手3.MP4 | 0–13.2 s |
 | Problem Formulation: initial grasp | grasp-initial.jpg | 马克笔2.MP4 | Frame at 3 s |
 | Problem Formulation: functional grasp | grasp-functional.jpg | 马克笔2.MP4 | Frame at 26 s |
-| Real-world deployment | real-pliers.mp4 | 钳子1.MP4 | 0–16.5 s |
-| Real-world deployment | real-spray.mp4 | 喷雾瓶4.MP4 | 1–20 s |
+| Opening | real-pliers.mp4 | 钳子1.MP4 | 0–16.5 s |
+| Opening | real-spray.mp4 | 喷雾瓶4.MP4 | 1–20 s |
 | Evaluation in simulation | sim-phone.mp4 | phone_02.mp4 | Full source |
 | Evaluation in simulation | sim-marker.mp4 | marker_001.mp4 | Full source |
 | Evaluation in simulation | sim-scissors.mp4 | 1201_scissor_001.mp4 | Full source |
@@ -44,7 +44,7 @@ Each original source recording appears in one location only. The old four-panel 
 | Evaluation in simulation | sim-pliers.mp4 | rpliers_001.mp4 | Full source |
 | Evaluation in simulation | sim-wrench.mp4 | rwrench_001.mp4 | Full source |
 
-Real clips are silent H.264 exports at the original playback speed, with no reversed or synthesized frames. The opening sources retain their full 16:9 frame in the files. Responsive presentation crops background at the sides while keeping the hand and object visible; aspect ratios that cannot safely fill the viewport use letterboxing. The two opening players appear side by side on wide screens and stacked on portrait screens. All other players preserve the complete 16:9 source frame. Posters are actual first frames.
+Real clips are silent H.264 exports at the original playback speed, with no reversed or synthesized frames. The opening retains the full 16:9 source files and uses verified safe framing for the hand and object. It starts with the marker recording and expands once to all four recordings after 3.5 seconds of actual playback, using a 2×2 layout on wide screens and four full-width rows on tall portrait screens. Frames use contain outside the verified 4:5–16:9 wide-layout range. Reduced-motion visitors see the four recordings paused, without a layout animation. The same videos are not repeated later on the page. All other players also preserve the complete source frame. Posters are actual first frames.
 
 Simulation files are byte-for-byte copies of the supplied 720p H.264 originals, which already have faststart metadata. The introductory wording is a continuous clause from the manuscript abstract. The footage is identified as the final unified generalist, without inferring the simulator or marking individual clips as successes. The quantitative tables remain the source for success rates.
 
