@@ -105,6 +105,7 @@
   const chapters = [...animation.querySelectorAll('[data-chapter]')];
   const captions = [...animation.querySelectorAll('.pipeline-caption p')];
   const play = animation.querySelector('.pipeline-play');
+  const speed = animation.querySelector('.pipeline-speed');
   const timeline = animation.querySelector('.pipeline-timeline span');
   const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
   const blocks = [...svg.querySelectorAll('[data-block]')];
@@ -169,6 +170,8 @@
     ['pi-refine'], ['pi-act', 'pi-distill'], ['pi-deploy']
   ];
   let stage = 0, elapsed = 0, previous = 0, frame = 0, visible = false;
+  let playbackRate = Number(speed.value);
+  animation.dataset.speed = String(playbackRate);
   let playing = !motionQuery.matches, inspecting = motionQuery.matches;
   const clamp = (n) => Math.max(0, Math.min(1, n));
   const ease = (n) => { const t = clamp(n); return t * t * (3 - 2 * t); };
@@ -310,7 +313,7 @@
   function tick(now) {
     frame = 0;
     if (!playing || !visible || document.hidden) return;
-    if (previous) elapsed += Math.min(now - previous, 100);
+    if (previous) elapsed += Math.min(now - previous, 100) * playbackRate;
     previous = now;
     if (elapsed >= durations[stage]) selectStage((stage + 1) % durations.length);
     draw(elapsed / durations[stage]);
@@ -320,6 +323,12 @@
     playing = !playing;
     if (playing && inspecting) { inspecting = false; elapsed = 0; draw(0); }
     sync();
+  });
+  speed.addEventListener('change', () => {
+    playbackRate = Number(speed.value);
+    animation.dataset.speed = String(playbackRate);
+    // Keep the current frame and play/pause state; start timing at the new rate.
+    previous = 0;
   });
   animation.querySelector('.pipeline-next').addEventListener('click', () => {
     playing = false; selectStage((stage + 1) % durations.length, true); sync();

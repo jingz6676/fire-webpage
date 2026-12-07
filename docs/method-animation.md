@@ -54,6 +54,9 @@ packets arrive; the generalist is present before its own DAgger rollouts begin. 
 diagram holds before the next cycle. Select a beat or use Next to see its
 complete representative state while paused. Play restarts that selected beat;
 Restart replays the entire sequence. Animation stops outside the viewport or in a hidden tab.
+Playback defaults to 1.5×, with a compact selector for 1×, 1.5×, and 2×.
+Changing the speed preserves the current stage, progress, and play/pause state;
+the shared clock speeds up the full diagram consistently.
 Reduced-motion preferences show the complete static pipeline without automatic
 playback. On narrow screens the
 diagram remains readable in a horizontal viewport centered on the current beat;
