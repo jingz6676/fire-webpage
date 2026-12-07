@@ -105,3 +105,7 @@ The affiliation mapping comes from the project owner's supplied author listing o
 ## Resource availability
 
 At the project owner's request, arXiv, Code, and Data are shown below the author information with a shared “Coming soon” status. These controls are disabled and have no destination URLs; the research paper, implementation, and dataset are not released by this change. The purple-and-yellow flame used by the favicon also appears before FIRE in the title block and navigation.
+
+## Citation
+
+The page ends with a copyable `@misc{li2026fire}` entry, using the manuscript title and the project owner's complete twelve-author order. The owner explicitly confirmed the citation year as 2026. The entry contains only title, authors, and year; it does not assert a publication venue, acceptance, or arXiv identifier. The copy button uses the browser clipboard and selects the citation for manual copying when clipboard access is unavailable.

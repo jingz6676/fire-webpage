@@ -134,8 +134,8 @@ strong { font-weight: 600; }
 
 /* The paper title, author order, and affiliations share one centered column. */
 .project-intro { padding: 82px 0 40px; text-align: center; }
-.project-mark { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 18px; color: var(--accent); font-size: 15px; font-weight: 650; letter-spacing: .16em; }
-.project-mark .brand-flame { width: 32px; height: 32px; }
+.project-mark { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; color: var(--accent); font-size: 28px; font-weight: 650; line-height: 1.2; letter-spacing: .1em; }
+.project-mark .brand-flame { width: 44px; height: 44px; }
 .title-block h1 { font-size: clamp(52px, 4.8vw, 60px); font-weight: 650; line-height: 1.12; letter-spacing: -.045em; }
 .title-nowrap { white-space: nowrap; }
 .project-authors { margin-top: 38px; }
@@ -279,6 +279,14 @@ strong { font-weight: 600; }
 .scope-note { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; margin-top: 44px; padding-top: 30px; border-top: 1px solid var(--line); }
 .scope-note h3 { font-size: 21px; }
 .scope-note p { color: var(--body); font-size: 16px; line-height: 1.8; }
+.citation-section h2 { margin-bottom: 24px; }
+.citation-block { position: relative; padding: 72px 28px 28px; border: 1px solid var(--line); border-radius: 10px; background: var(--canvas); }
+.citation-block pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 15px/1.75 ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; }
+.citation-block code { font: inherit; }
+.copy-citation { position: absolute; top: 16px; right: 16px; min-width: 76px; min-height: 38px; padding: 7px 14px; border: 1px solid #ddd3e8; border-radius: 6px; color: var(--accent); background: #fff; font-size: 14px; line-height: 1.5; }
+.copy-citation:hover { background: var(--accent-soft); }
+.copy-status { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.copy-status:not(:empty) { margin-top: 12px; }
 .site-footer { padding: 0 0 32px; }
 .footer-simple { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
 .footer-simple a { display: grid; place-items: center; width: 40px; height: 40px; color: var(--accent); font-size: 24px; text-decoration: none; }
@@ -323,7 +331,8 @@ strong { font-weight: 600; }
   .wordmark { font-size: 20px; }
   .project-intro { padding: 56px 0 28px; }
   .title-block { width: calc(100% - 40px); }
-  .project-mark { margin-bottom: 14px; font-size: 13px; }
+  .project-mark { margin-bottom: 14px; font-size: 22px; }
+  .project-mark .brand-flame { width: 36px; height: 36px; }
   .title-block h1 { font-size: 34px; line-height: 1.15; letter-spacing: -.035em; }
   .project-authors { width: calc(100% - 40px); margin-top: 28px; }
   .authors > span { font-size: 15px; }
@@ -380,6 +389,9 @@ strong { font-weight: 600; }
   .ablation-row > div { gap: 14px; }
   .scope-note { grid-template-columns: 1fr; gap: 12px; margin-top: 32px; padding-top: 26px; }
   .scope-note h3 { font-size: 20px; }
+  .citation-section h2 { margin-bottom: 20px; }
+  .citation-block { padding: 68px 18px 20px; }
+  .citation-block pre { font-size: 13px; line-height: 1.7; }
   .caption, .recording-figure figcaption { font-size: 13px; }
   .footer-simple { gap: 16px; font-size: 12px; }
   #figure-dialog { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); padding: 12px; }
@@ -426,7 +438,7 @@ strong { font-weight: 600; }
 }
 
 @media print {
-  .video-opening, .site-header, .recording-tools, .recording-takes, .results-controls, .expand-label, .site-footer, .skip-link { display: none; }
+  .video-opening, .site-header, .recording-tools, .recording-takes, .results-controls, .expand-label, .copy-citation, .copy-status, .site-footer, .skip-link { display: none; }
   body { font-size: 11pt; }
   .wrap, .title-block, .project-authors { width: 100%; }
   .project-intro, .section { padding: 24px 0; }

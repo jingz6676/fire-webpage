@@ -221,6 +221,32 @@
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => { document.body.style.overflow = ''; figureOpener?.focus(); });
 
+  const copyCitation = document.getElementById('copy-citation');
+  const citationCode = document.getElementById('bibtex-code');
+  const copyStatus = document.getElementById('copy-status');
+  let copyReset;
+  copyCitation.hidden = false;
+  copyCitation.addEventListener('click', async () => {
+    clearTimeout(copyReset);
+    copyStatus.textContent = '';
+    try {
+      await navigator.clipboard.writeText(citationCode.textContent);
+      copyCitation.textContent = 'Copied';
+      copyStatus.textContent = 'BibTeX copied.';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(citationCode);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copyStatus.textContent = 'Citation selected. Press Ctrl+C or ⌘C to copy.';
+    }
+    copyReset = setTimeout(() => {
+      copyCitation.textContent = 'Copy';
+      copyStatus.textContent = '';
+    }, 3000);
+  });
+
   if ('IntersectionObserver' in window) {
     const links = [...document.querySelectorAll('.desktop-nav a')];
     new IntersectionObserver(entries => {
