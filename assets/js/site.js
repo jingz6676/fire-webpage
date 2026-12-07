@@ -18,7 +18,10 @@
   const openingStage = opening.querySelector('.opening-stage');
   const leadVideo = document.getElementById('opening-lead');
   const wall = opening.querySelector('.opening-wall');
-  const wallVideos = [...opening.querySelectorAll('.wall-video')];
+  const wallVideo = document.getElementById('opening-wall-video');
+  const wallCanvas = document.getElementById('wall-canvas');
+  let wallContext = null;
+  try { wallContext = wallCanvas.getContext('2d', {alpha: false}); } catch {}
   const showcaseToggle = document.getElementById('showcase-toggle');
   const openingProgress = document.getElementById('opening-progress');
   const [rateNumerator, rateDenominator] = (leadVideo.dataset.rate || '24/1').split('/').map(Number);
@@ -48,8 +51,15 @@
   let primeTimer = null;
   let primeAttempted = false;
   let decodePriming = false;
-  const wallStarting = new WeakSet();
-  const wallBlocked = new WeakSet();
+  let wallStarting = false;
+  let wallWaiting = false;
+  let wallNeedsGesture = false;
+  let wallRetryExhausted = false;
+  let wallRetryCount = 0;
+  let wallRetryTimer = null;
+  let wallFrame = null;
+  let wallFrameUsesVideoCallback = false;
+  let wallGeometry = null;
 
   // CSS owns the lengths of the three stages, so the sticky layout and the
   // media clock continue to agree after a resize or a change in art direction.
@@ -115,53 +125,160 @@
     }
     primeLeadIfNeeded();
   }
-  function loadWall() {
-    if (wallLoaded) return;
-    wallLoaded = true;
-    wallVideos.forEach(video => {
-      video.muted = true;
-      video.loop = true;
-      video.preload = 'auto';
-      if (video.dataset.src) {
-        video.src = video.dataset.src;
-        delete video.dataset.src;
+  // All sixteen views are encoded in one movie. One decoded frame supplies
+  // every canvas cell, so a browser cannot leave individual tiles on posters.
+  function useNativeWall() {
+    wallContext = null;
+    wallCanvas.hidden = true;
+    wall.classList.add('is-native');
+    wallVideo.style.objectFit = 'contain';
+  }
+  if (!wallContext) useNativeWall();
+  function resizeWallCanvas() {
+    if (!wallContext) return;
+    const rect = wall.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    const style = getComputedStyle(wall);
+    const columns = parseInt(style.getPropertyValue('--wall-columns'), 10) === 2 ? 2 : 4;
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2, 2560 / Math.max(rect.width, rect.height));
+    const width = Math.max(1, Math.round(rect.width * pixelRatio));
+    const height = Math.max(1, Math.round(rect.height * pixelRatio));
+    if (wallCanvas.width !== width) wallCanvas.width = width;
+    if (wallCanvas.height !== height) wallCanvas.height = height;
+    wallGeometry = {
+      width, height, columns, rows: 16 / columns,
+      gap: Math.max(0, parseFloat(style.getPropertyValue('--wall-gap')) || 0) * pixelRatio,
+      background: style.backgroundColor === 'rgba(0, 0, 0, 0)' ? '#ffffff' : style.backgroundColor
+    };
+  }
+  function drawWallFrame() {
+    if (!wallContext || wallVideo.readyState < 2 || !wallVideo.videoWidth) return;
+    if (!wallGeometry) resizeWallCanvas();
+    if (!wallGeometry) return;
+    const {width, height, columns, rows, gap, background} = wallGeometry;
+    const cellWidth = (width - gap * (columns - 1)) / columns;
+    const cellHeight = (height - gap * (rows - 1)) / rows;
+    const tileWidth = wallVideo.videoWidth / 4;
+    const tileHeight = wallVideo.videoHeight / 4;
+    const destinationRatio = cellWidth / cellHeight;
+    let sourceWidth = tileWidth;
+    let sourceHeight = tileHeight;
+    if (tileWidth / tileHeight > destinationRatio) sourceWidth = tileHeight * destinationRatio;
+    else sourceHeight = tileWidth / destinationRatio;
+    const cropX = (tileWidth - sourceWidth) * 0.5;
+    const cropY = (tileHeight - sourceHeight) * 0.64;
+    try {
+      wallContext.fillStyle = background;
+      wallContext.fillRect(0, 0, width, height);
+      for (let index = 0; index < 16; index++) {
+        wallContext.drawImage(wallVideo,
+          (index % 4) * tileWidth + cropX, Math.floor(index / 4) * tileHeight + cropY,
+          sourceWidth, sourceHeight,
+          (index % columns) * (cellWidth + gap), Math.floor(index / columns) * (cellHeight + gap),
+          cellWidth, cellHeight);
       }
-      video.load();
-    });
+      wall.classList.add('is-rendered');
+    } catch {
+      useNativeWall();
+      if (!wallVideo.paused) wall.classList.add('is-rendered');
+    }
+  }
+  function stopWallFrames() {
+    if (wallFrame === null) return;
+    if (wallFrameUsesVideoCallback) wallVideo.cancelVideoFrameCallback(wallFrame);
+    else cancelAnimationFrame(wallFrame);
+    wallFrame = null;
+  }
+  function startWallFrames() {
+    if (!wallContext || wallFrame !== null || !canPlayWall() || wallVideo.paused) return;
+    const render = () => {
+      wallFrame = null;
+      if (!canPlayWall() || wallVideo.paused) return;
+      drawWallFrame();
+      startWallFrames();
+    };
+    wallFrameUsesVideoCallback = typeof wallVideo.requestVideoFrameCallback === 'function';
+    wallFrame = wallFrameUsesVideoCallback ? wallVideo.requestVideoFrameCallback(render) : requestAnimationFrame(render);
+  }
+  function loadWall(reload = false) {
+    if (wallLoaded && !reload) return;
+    wallLoaded = true;
+    wallVideo.muted = true;
+    wallVideo.loop = true;
+    wallVideo.preload = 'auto';
+    if (wallVideo.dataset.src) {
+      wallVideo.src = wallVideo.dataset.src;
+      delete wallVideo.dataset.src;
+    }
+    wallVideo.load();
   }
   function canPlayWall() {
     return arrivalReady && wallVisible && stageInView && wallPlaybackRequested && !document.hidden;
   }
   function updateShowcaseControl() {
-    const requested = wallPlaybackRequested && wallVisible && !wallVideos.every(video => wallBlocked.has(video));
-    showcaseToggle.classList.toggle('is-paused', !requested);
-    showcaseToggle.setAttribute('aria-label', requested ? 'Pause videos' : 'Play videos');
+    const playing = canPlayWall() && !wallVideo.paused && !wallWaiting && wallVideo.readyState >= 2;
+    const loading = canPlayWall() && (wallStarting || wallWaiting) && !wallNeedsGesture && !wallRetryExhausted && !wallVideo.error;
+    showcaseToggle.classList.toggle('is-paused', !playing);
+    showcaseToggle.classList.toggle('is-loading', loading);
+    wall.classList.toggle('is-loading', loading);
+    showcaseToggle.setAttribute('aria-label', playing ? 'Pause videos' : 'Play videos');
+    showcaseToggle.setAttribute('aria-busy', String(loading));
+  }
+  function clearWallRetry() {
+    if (wallRetryTimer !== null) clearTimeout(wallRetryTimer);
+    wallRetryTimer = null;
+  }
+  function retryWall(delay = 350) {
+    if (!canPlayWall() || wallNeedsGesture || wallVideo.error || wallRetryTimer !== null) return;
+    if (wallRetryCount >= 2) {
+      wallRetryExhausted = true;
+      updateShowcaseControl();
+      return;
+    }
+    wallRetryCount++;
+    wallRetryTimer = setTimeout(() => {
+      wallRetryTimer = null;
+      if (canPlayWall()) startWallPlayback();
+    }, delay);
+  }
+  function startWallPlayback() {
+    if (!canPlayWall() || wallStarting || wallNeedsGesture || wallRetryExhausted || wallVideo.error) return;
+    wallStarting = true;
+    updateShowcaseControl();
+    wallVideo.play().catch(error => {
+      if (!canPlayWall()) return;
+      if (error.name === 'NotAllowedError') wallNeedsGesture = true;
+      else if (error.name === 'AbortError') retryWall();
+      else wallRetryExhausted = true;
+    }).finally(() => {
+      wallStarting = false;
+      if (!canPlayWall()) wallVideo.pause();
+      else if (!wallVideo.paused) startWallFrames();
+      updateShowcaseControl();
+    });
   }
   function syncWall() {
-    const play = canPlayWall();
-    if (play) loadWall();
-    wallVideos.forEach(video => {
-      if (!play) {
-        if (!video.paused) video.pause();
-      } else if (video.paused && !wallStarting.has(video) && !wallBlocked.has(video)) {
-        wallStarting.add(video);
-        video.play().catch(error => {
-          // A browser may require a gesture before allowing simultaneous media.
-          // The visible play control retries all clips with that gesture.
-          if (error.name !== 'AbortError' && canPlayWall()) wallBlocked.add(video);
-        }).finally(() => {
-          wallStarting.delete(video);
-          if (!canPlayWall()) video.pause();
-          else if (video.paused && !wallBlocked.has(video)) scheduleOpening();
-          if (wallVideos.every(item => item.paused && !wallStarting.has(item))) {
-            showcaseToggle.classList.add('is-paused');
-            showcaseToggle.setAttribute('aria-label', 'Play videos');
-          }
-        });
-      }
-    });
+    if (!canPlayWall()) {
+      clearWallRetry();
+      if (!wallVideo.paused) wallVideo.pause();
+      stopWallFrames();
+    } else {
+      loadWall();
+      if (wallVideo.paused && wallRetryTimer === null) startWallPlayback();
+      else startWallFrames();
+    }
     updateShowcaseControl();
   }
+  if (typeof ResizeObserver === 'function') {
+    new ResizeObserver(() => {
+      resizeWallCanvas();
+      drawWallFrame();
+    }).observe(wall);
+  }
+  window.addEventListener('resize', () => {
+    resizeWallCanvas();
+    drawWallFrame();
+  }, {passive: true});
 
   function updateOpening() {
     openingFrame = null;
@@ -243,16 +360,60 @@
     });
   }
 
-  wallVideos.forEach(video => {
-    video.addEventListener('playing', () => {
-      if (!canPlayWall()) video.pause();
-      else updateShowcaseControl();
-    });
+  wallVideo.addEventListener('playing', () => {
+    if (!canPlayWall()) {
+      wallVideo.pause();
+      return;
+    }
+    wallWaiting = false;
+    wallRetryCount = 0;
+    wallRetryExhausted = false;
+    clearWallRetry();
+    if (!wallContext) wall.classList.add('is-rendered');
+    drawWallFrame();
+    startWallFrames();
+    updateShowcaseControl();
+  });
+  wallVideo.addEventListener('pause', () => {
+    stopWallFrames();
+    drawWallFrame();
+    updateShowcaseControl();
+  });
+  wallVideo.addEventListener('loadeddata', () => {
+    drawWallFrame();
+    scheduleOpening();
+  });
+  wallVideo.addEventListener('seeked', drawWallFrame);
+  wallVideo.addEventListener('canplay', () => {
+    wallWaiting = false;
+    if (!wallNeedsGesture && !wallVideo.error) wallRetryExhausted = false;
+    syncWall();
+  });
+  wallVideo.addEventListener('waiting', () => {
+    wallWaiting = true;
+    updateShowcaseControl();
+  });
+  wallVideo.addEventListener('stalled', () => {
+    if (!canPlayWall()) return;
+    wallWaiting = true;
+    retryWall(1200);
+    updateShowcaseControl();
+  });
+  wallVideo.addEventListener('error', () => {
+    wallWaiting = false;
+    wallRetryExhausted = true;
+    clearWallRetry();
+    stopWallFrames();
+    updateShowcaseControl();
   });
   showcaseToggle.addEventListener('click', () => {
-    const hasPlayback = wallVideos.some(video => !video.paused || wallStarting.has(video));
-    wallPlaybackRequested = !hasPlayback;
-    wallVideos.forEach(video => wallBlocked.delete(video));
+    const playing = !wallVideo.paused && !wallWaiting && wallVideo.readyState >= 2;
+    wallPlaybackRequested = !playing;
+    wallNeedsGesture = false;
+    wallRetryExhausted = false;
+    wallRetryCount = 0;
+    clearWallRetry();
+    if (wallPlaybackRequested && wallVideo.error) loadWall(true);
     syncWall();
   });
   leadVideo.addEventListener('loadedmetadata', () => {
@@ -272,14 +433,22 @@
   window.addEventListener('pageshow', arriveAtOpening);
   window.addEventListener('pagehide', () => {
     arrivalReady = false;
-    wallVideos.forEach(video => video.pause());
+    wallVideo.pause();
+    stopWallFrames();
+    clearWallRetry();
     leadVideo.pause();
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      wallVideos.forEach(video => video.pause());
+      wallVideo.pause();
+      stopWallFrames();
+      clearWallRetry();
       leadVideo.pause();
-    } else scheduleOpening();
+    } else {
+      wallRetryExhausted = false;
+      wallRetryCount = 0;
+      scheduleOpening();
+    }
   });
   reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches) wallPlaybackRequested = false;

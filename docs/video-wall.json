@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "description": "Sixteen distinct real-robot recordings in the existing row-major wall order. Each tile loops its selected continuous excerpt independently at original speed. No freeze padding, reverse playback, or speed changes.",
+  "source_frame_size": [
+    640,
+    360
+  ],
+  "source_fps": 24,
+  "grid": {
+    "columns": 4,
+    "rows": 4,
+    "tile_width": 480,
+    "tile_height": 270,
+    "gutter": 0
+  },
+  "output": {
+    "video": "assets/videos/real-wall.mp4",
+    "poster": "assets/images/real-wall.jpg",
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "frames": 706,
+    "duration_s": 29.416666666666668,
+    "codec": "h264",
+    "pixel_format": "yuv420p",
+    "audio": false,
+    "crf": 23,
+    "encoder_preset": "veryfast",
+    "encoder_tune": "zerolatency"
+  },
+  "items": [
+    {
+      "row": 0,
+      "column": 0,
+      "recording": "real-phone-1",
+      "object": "Phone",
+      "source": "assets/videos/wall-phone-1.mp4",
+      "drive_id": "1dTwR9OFCw58EvAIvknqpAUD2VdmhtmWJ",
+      "original_name": "手机1.MP4",
+      "original_recording_duration_s": 15.2152,
+      "original_recording_interval_s": [
+        0,
+        14.4
+      ],
+      "source_duration_s": 14.416667,
+      "source_frames": 346,
+      "playback_speed": 1,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available."
+    },
+    {
+      "row": 0,
+      "column": 1,
+      "recording": "real-wrench-3",
+      "object": "Wrench",
+      "source": "assets/videos/wall-wrench-3.mp4",
+      "drive_id": "1pb-MlChif_9iB53OkvH8NU69MlRJa-dW",
+      "original_name": "扳手3.MP4",
+      "original_recording_duration_s": 13.506533,
+      "original_recording_interval_s": [
+        0,
+        13.2
+      ],
+      "source_duration_s": 13.208333,
+      "source_frames": 317,
+      "playback_speed": 1,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available."
+    },
+    {
+      "row": 0,
+      "column": 2,
+      "recording": "real-spray-4",
+      "object": "Spray bottle",
+      "source": "assets/videos/wall-spray-4.mp4",
+      "drive_id": "1JeB_QVbqEG4jFgKemrJS4nwRPrd2H5s3",
+      "original_name": "喷雾瓶4.MP4",
+      "original_recording_duration_s": 20.254875,
+      "original_recording_interval_s": [
+        1,
+        20
+      ],
+      "source_duration_s": 19.0,
+      "source_frames": 456,
+      "playback_speed": 1,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available."
+    },
+    {
+      "row": 0,
+      "column": 3,
+      "recording": "real-pliers-1",
+      "object": "Pliers",
+      "source": "assets/videos/wall-pliers-1.mp4",
+      "drive_id": "1qvBEVWOjy7CyqpGxjKvpbyjSnJZ74NIE",
+      "original_name": "钳子1.MP4",
+      "original_recording_duration_s": 18.0981,
+      "original_recording_interval_s": [
+        0,
+        16.5
+      ],
+      "source_duration_s": 16.5,
+      "source_frames": 396,
+      "playback_speed": 1,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available."
+    },
+    {
+      "row": 1,
+      "column": 0,
+      "recording": "real-spray-1",
+      "object": "Spray bottle",
+      "source": "assets/videos/wall-spray-1.mp4",
+      "drive_id": "1kLRUlPkcM6ldadXmE5tGbJbDLkkOl8yT",
+      "original_name": "喷雾瓶1.MP4",
+      "original_recording_duration_s": 28.5474,
+      "original_recording_interval_s": [
+        0,
+        23
+      ],
+      "source_duration_s": 23.0,
+      "source_frames": 552,
+      "playback_speed": 1,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available."
+    },
+    {
+      "row": 1,
+      "column": 1,
+      "recording": "real-marker-2",
+      "object": "Marker",
+      "source": "assets/videos/wall-marker-2.mp4",
+      "drive_id": "1rJvoo1fp8wo8ByZ2SUd6CjCI1RXFqBzT",
+      "original_name": "马克笔2.MP4",
+      "original_recording_duration_s": 28.9938,
+      "original_recording_interval_s": [
+        10.5,
+        27.5
+      ],
+      "source_duration_s": 17.0,
+      "source_frames": 408,
+      "playback_speed": 1,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available."
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "recording": "real-wrench-1",
+      "object": "Wrench",
+      "source": "assets/videos/wall-wrench-1.mp4",
+      "drive_id": "1gQ1BeHSy6I3b6CUuhh2THL2J2p18XYGR",
+      "original_name": "扳手1.MP4",
+      "original_recording_duration_s": 26.697433,
+      "original_recording_interval_s": [
+        11.5,
+        26.4
+      ],
+      "source_duration_s": 14.916667,
+      "source_frames": 358,
+      "playback_speed": 1,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available."
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "recording": "real-phone-2",
+      "object": "Phone",
+      "source": "assets/videos/wall-phone-2.mp4",
+      "drive_id": "1VPrzBGMACZQgC3loxdVOPpX_mA66nITv",
+      "original_name": "手机2.MP4",
+      "original_recording_duration_s": 12.635271,
+      "original_recording_interval_s": [
+        1.5,
+        12.4
+      ],
+      "source_duration_s": 10.916667,
+      "source_frames": 262,
+      "playback_speed": 1,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available."
+    },
+    {
+      "row": 2,
+      "column": 0,
+      "recording": "real-wrench-2",
+      "object": "Wrench",
+      "source": "assets/videos/wall-wrench-2.mp4",
+      "drive_id": "1ck5qH89KXRLqsyz_TRmGEyG1TtunZEca",
+      "original_name": "扳手2.MP4",
+      "original_recording_duration_s": 25.9924,
+      "original_recording_interval_s": [
+        0,
+        25.7
+      ],
+      "source_duration_s": 25.708333,
+      "source_frames": 617,
+      "playback_speed": 1,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available."
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "recording": "real-phone-3",
+      "object": "Phone",
+      "source": "assets/videos/wall-phone-3.mp4",
+      "drive_id": "1w22PtqPBAGB5lXskfd3fvE3RHQdob0Kc",
+      "original_name": "手机3.MP4",
+      "original_recording_duration_s": 13.423467,
+      "original_recording_interval_s": [
+        1.5,
+        11.5
+      ],
+      "source_duration_s": 10.0,
+      "source_frames": 240,
+      "playback_speed": 1,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available."
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "recording": "real-pliers-2",
+      "object": "Pliers",
+      "source": "assets/videos/wall-pliers-2.mp4",
+      "drive_id": "1sjb8Z100HHR05V56zjNVMp3O1EjJqmfe",
+      "original_name": "钳子2.MP4",
+      "original_recording_duration_s": 20.014767,
+      "original_recording_interval_s": [
+        0,
+        13.5
+      ],
+      "source_duration_s": 13.5,
+      "source_frames": 324,
+      "playback_speed": 1,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available."
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "recording": "real-spray-2",
+      "object": "Spray bottle",
+      "source": "assets/videos/wall-spray-2.mp4",
+      "drive_id": "1GoUMsfcEZD7uNS0tjQbJ2bspqttfpdW1",
+      "original_name": "喷雾瓶2.MP4",
+      "original_recording_duration_s": 29.622771,
+      "original_recording_interval_s": [
+        0,
+        29.4
+      ],
+      "source_duration_s": 29.416667,
+      "source_frames": 706,
+      "playback_speed": 1,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available."
+    },
+    {
+      "row": 3,
+      "column": 0,
+      "recording": "real-phone-4",
+      "object": "Phone",
+      "source": "assets/videos/wall-phone-4.mp4",
+      "drive_id": "16e2GWIllJR6fe5uEkr_X_ZX2jXRLlU2i",
+      "original_name": "手机4.MP4",
+      "original_recording_duration_s": 17.613708,
+      "original_recording_interval_s": [
+        4,
+        17.4
+      ],
+      "source_duration_s": 13.416667,
+      "source_frames": 322,
+      "playback_speed": 1,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available."
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "recording": "real-spray-3",
+      "object": "Spray bottle",
+      "source": "assets/videos/wall-spray-3.mp4",
+      "drive_id": "1aBn4EWTDzmCs9GFl3wGCzrCuL24D5izz",
+      "original_name": "喷雾瓶3.MP4",
+      "original_recording_duration_s": 101.027067,
+      "original_recording_interval_s": [
+        51.5,
+        63
+      ],
+      "source_duration_s": 11.5,
+      "source_frames": 276,
+      "playback_speed": 1,
+      "note": "Final continuous motion excerpt after a long stationary pause; not the entire trial."
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "recording": "real-wrench-4",
+      "object": "Wrench",
+      "source": "assets/videos/wall-wrench-4.mp4",
+      "drive_id": "14mQ0FPoYn_SG1j00PSEx5mM6jjZEj4uK",
+      "original_name": "扳手4.MP4",
+      "original_recording_duration_s": 19.150033,
+      "original_recording_interval_s": [
+        0,
+        18.8
+      ],
+      "source_duration_s": 18.791667,
+      "source_frames": 451,
+      "playback_speed": 1,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available."
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "recording": "real-wrench-5",
+      "object": "Wrench",
+      "source": "assets/videos/wall-wrench-5.mp4",
+      "drive_id": "1O7oy_ak6wHjdp3hlq17jo4nPG5s7E2_n",
+      "original_name": "扳手5.MP4",
+      "original_recording_duration_s": 16.776042,
+      "original_recording_interval_s": [
+        0,
+        16.5
+      ],
+      "source_duration_s": 16.5,
+      "source_frames": 396,
+      "playback_speed": 1,
+      "note": "Continuous selected motion at original playback speed, retaining initial and held ending where available."
+    }
+  ]
+}

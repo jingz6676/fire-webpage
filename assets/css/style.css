@@ -72,9 +72,16 @@ strong { font-weight: 600; }
 .is-enhanced .opening-stage { position: sticky; top: 0; }
 .opening-lead { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .opening-lead video { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 56.82% 64%; }
-.opening-wall { position: absolute; inset: 0; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 2px; background: #c3b49d; opacity: var(--wall-reveal); }
-.wall-panel { overflow: hidden; min-width: 0; min-height: 0; }
-.wall-video { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center 64%; }
+.opening-wall { --wall-columns: 4; --wall-rows: 4; --wall-gap: 2px; position: absolute; inset: 0; z-index: 1; overflow: hidden; background: #c3b49d; opacity: var(--wall-reveal); }
+/* All sixteen tiles share one decoded video frame; only their layout changes. */
+.wall-video, .wall-posters, .wall-canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.wall-video { object-fit: contain; }
+.wall-posters { z-index: 1; display: grid; grid-template-columns: repeat(var(--wall-columns), minmax(0, 1fr)); grid-template-rows: repeat(var(--wall-rows), minmax(0, 1fr)); gap: var(--wall-gap); background: #c3b49d; }
+.wall-posters img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; object-position: center 64%; }
+.wall-canvas { z-index: 2; opacity: 0; pointer-events: none; }
+.opening-wall.is-rendered .wall-canvas { opacity: 1; }
+.opening-wall.is-rendered .wall-posters, .opening-wall.is-native .wall-posters { visibility: hidden; }
+.opening-wall .opening-fallback-link { z-index: 3; }
 .opening-wall-anchor { position: absolute; top: calc((var(--lead-screens) + var(--reveal-screens)) * 100vh); top: calc((var(--lead-screens) + var(--reveal-screens)) * 100svh); width: 1px; height: 1px; scroll-margin-top: calc(-1 * var(--nav-offset)); pointer-events: none; }
 .opening-progress { position: absolute; z-index: 3; bottom: 0; left: 0; right: 0; height: 3px; background: #ffffff40; opacity: calc(1 - var(--wall-reveal)); }
 .opening-progress span { display: block; width: 100%; height: 100%; background: #d3b1ff; transform: scaleX(var(--scrub-progress)); transform-origin: left; }
@@ -96,6 +103,7 @@ strong { font-weight: 600; }
 .opening-controls svg, .opening-scroll svg { width: 22px; height: 22px; }
 .opening-controls .play-icon, .opening-controls .is-paused .pause-icon { display: none; }
 .opening-controls .is-paused .play-icon { display: block; }
+.opening-controls .is-loading { border-top-color: #d3b1ff; border-right-color: #d3b1ff; }
 .opening-scroll { position: absolute; z-index: 3; bottom: 24px; left: 50%; transform: translateX(-50%); }
 /* Reduced motion uses native controls; without JavaScript a link opens the lead. */
 .video-opening:not(.is-enhanced) .opening-stage { height: auto; display: flex; flex-direction: column; }
@@ -430,7 +438,7 @@ strong { font-weight: 600; }
 /* Two columns on portrait screens keep sixteen complete, legible video tiles. */
 @media (max-aspect-ratio: 1/1) {
   .opening-lead video { object-position: calc(44% + 10% * var(--scrub-progress)) 64%; }
-  .opening-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); }
+  .opening-wall { --wall-columns: 2; --wall-rows: 8; }
 }
 
 @media (prefers-reduced-motion: reduce) {
