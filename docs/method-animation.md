@@ -35,8 +35,16 @@ Generalist DAgger follows the original overview's forward specialist-to-generali
 arrow. It shows one reference specialist providing action labels at a time,
 then highlights the generalist update. The manuscript describes how DAgger
 samples and labels the generalist's observations; this is not drawn as an extra
-"visited states" module or a reverse architectural connection. A representative
-forward route is retained when paused, and dimmed during deployment.
+"visited states" module or a reverse architectural connection. The shared arrow
+exits the entire Stage 2 group after PPO, rather than individual imitation boxes.
+During distillation, a separate source style distinguishes the selected fixed
+specialist from the generalist being updated. All refined specialists receive
+equal source emphasis in the paused, completed, and reduced-motion overview;
+the shared forward route is retained and dimmed during deployment. The
+"one specialist per reference" caption remains visible after its initial reveal.
+The reference-progress axis stays inside the PPO example, separate from actor
+input annotations. The deployment panel also restores the original figure's
+downward arrow from diverse objects and initial grasps to the real-robot result.
 Teacher annotations distinguish privileged state/reference/clock inputs from
 the specialists' deployable observations and the generalist's additional object
 code. These labels and the generalist caption use the main Methodology text.

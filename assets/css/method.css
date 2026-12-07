@@ -13,12 +13,14 @@
 .pipeline-svg .pi-box { fill: #fff; stroke: #d4c4e3; stroke-width: 1.5; }
 .pipeline-svg .pi-block.is-active .pi-frame { fill: #fcfaff; stroke: var(--accent); stroke-width: 2.5; }
 .pipeline-svg .pi-block.is-active .pi-stage { fill: #67408f; }
+.pipeline-svg .pi-block.is-source .pi-frame { stroke: #9062b4; stroke-width: 2; }
 .pipeline-svg .pi-policy.is-active .pi-box { fill: #e8d9f5; stroke: #714298; stroke-width: 2.5; }
 .pipeline-svg .pi-route { fill: none; stroke: #d3cbdc; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .pipeline-svg .pi-route.is-active { stroke: var(--accent); }
 .pipeline-svg .pi-flow-trace { fill: none; stroke: #8050b0; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
 .pipeline-svg .pi-reference { fill: none; stroke: #aaa0b5; stroke-width: 2.5; stroke-linecap: round; }
 .pipeline-svg .pi-policy.is-refined .pi-box { fill: #f4ecfa; stroke: #9062b4; }
+.pipeline-svg .pi-policy.is-source .pi-box { fill: #efe3f7; stroke: #8050b0; stroke-width: 2; }
 .pipeline-svg .pi-policy.is-active .pi-box { stroke: #714298; stroke-width: 2.5; }
 .pipeline-svg .pi-refined-tag { font: 600 9px var(--sans); fill: var(--accent); visibility: hidden; }
 .pipeline-svg .pi-policy.is-refined .pi-refined-tag { visibility: visible; }
@@ -27,6 +29,10 @@
 .pipeline-svg .pi-goal { fill: #41835b; }
 .pipeline-svg .pi-focus-line { opacity: 0; fill: var(--accent-soft); }
 .pipeline-svg .pi-focus-line.is-active { opacity: 1; }
+.pipeline-svg .pi-focus-line.is-complete { opacity: .55; }
+.pipeline-svg .pi-specialist-caption { font-weight: 600; }
+.pipeline-svg .pi-progress-axis path { fill: none; stroke: #aaa0b5; stroke-width: 1; }
+.pipeline-svg .pi-progress-axis .pi-tick { font-size: 10px; }
 .pipeline-svg .pi-token { fill: #8050b0; stroke: white; stroke-width: 2; }
 .pipeline-svg .pi-token-goal { fill: #41835b; }
 .pipeline-svg .pi-halo { fill: #f3d4aa40; stroke: #c88736; stroke-width: 2; }
