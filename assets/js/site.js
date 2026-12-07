@@ -93,7 +93,6 @@
       if (inView && wantsPlayback && !document.hidden) video.play().catch(() => {});
       else if (!video.paused) { automaticPause = true; video.pause(); }
     };
-    video.addEventListener('inspect-pose', () => { wantsPlayback = false; sync(); });
     video.addEventListener('play', () => { wantsPlayback = true; });
     video.addEventListener('pause', () => {
       if (automaticPause) automaticPause = false;
@@ -108,36 +107,6 @@
       if (reducedMotion.matches) { wantsPlayback = false; sync(); }
     });
   });
-
-  // The task example can be inspected at its starting and final held poses.
-  const graspVideo = document.querySelector('.teaser-video video');
-  const graspStates = document.querySelector('.grasp-states');
-  graspStates.hidden = false;
-  const graspButtons = [...graspStates.querySelectorAll('button')];
-  function updateGraspState() {
-    graspButtons[0].classList.toggle('is-current', graspVideo.currentTime < 1.5);
-    graspButtons[1].classList.toggle('is-current', graspVideo.currentTime >= 11);
-  }
-  graspButtons.forEach(button => button.addEventListener('click', () => {
-    graspVideo.dispatchEvent(new Event('inspect-pose'));
-    const seek = () => {
-      graspVideo.currentTime = Number(button.dataset.graspTime);
-      graspVideo.pause();
-      updateGraspState();
-    };
-    if (graspVideo.readyState >= 1) seek();
-    else {
-      graspVideo.addEventListener('loadedmetadata', seek, {once:true});
-      graspVideo.preload = 'metadata';
-      if (graspVideo.dataset.src) {
-        graspVideo.src = graspVideo.dataset.src;
-        delete graspVideo.dataset.src;
-      }
-      graspVideo.load();
-    }
-  }));
-  graspVideo.addEventListener('timeupdate', updateGraspState);
-  updateGraspState();
 
   // Keyboard navigation for tool and evaluation tabs.
   function keyboardTabs(tabs, activate) {
@@ -205,6 +174,6 @@
     const sectionObserver = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) links.forEach(link => { if (link.hash === `#${entry.target.id}`) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current'); });
     }), { rootMargin: '-15% 0px -65% 0px', threshold: 0 });
-    ['overview', 'method', 'results'].forEach(id => sectionObserver.observe(document.getElementById(id)));
+    ['abstract', 'overview', 'method', 'results'].forEach(id => sectionObserver.observe(document.getElementById(id)));
   }
 })();

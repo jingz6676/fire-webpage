@@ -5,13 +5,13 @@ Layout and interaction references requested by the project owner:
 - [FLoRe](https://louis-leee.github.io/FLoRe/): restrained typography, a video-led research narrative, and viewport-aware media.
 - [CRAG](https://ai4ce.github.io/CRAG/): research-page organization and demonstration selection.
 - [GARF](https://ai4ce.github.io/GARF/): concise presentation of methods and experimental results.
-- [DexMimic Anything](https://dexmimicanything.github.io/): a large selected video with tool navigation, and controls for inspecting meaningful motion stages.
+- [DexMimic Anything](https://dexmimicanything.github.io/): a large selected video with tool navigation.
 - [DexMimic](https://zhexiluo.github.io/DexMimic/): a viewport-sized opening presentation.
 - [HATO](https://toruowo.github.io/hato/): large selectable robot videos before the long explanation.
 - [UMI](https://umi-gripper.github.io/): demonstration media before the abstract.
 
 The HTML, stylesheet, and interactions in this repository are an independent implementation. The reference sites' research videos, models, and figures are not redistributed here.
 
-Typography: **Inter**, by Rasmus Andersson, and **Newsreader**, by Production Type, under the SIL Open Font License 1.1. Font subsets were sourced from FLoRe. Exact sources and complete licenses are included in `assets/fonts/`.
+Typography: **Inter**, by Rasmus Andersson, under the SIL Open Font License 1.1. The earlier Newsreader font and license are retained for cached page versions; it is no longer loaded. Font subsets were sourced from FLoRe. Exact sources and complete licenses are included in `assets/fonts/`.
 
 The project owner supplied the FIRE demonstration videos and project manuscript used to prepare the figures and descriptions. No license for redistribution of these research assets is implied by this website's availability.

@@ -1,4 +1,4 @@
-/* Local variable fonts. See OFL-Inter.txt and OFL-Newsreader.txt for licenses. */
+/* Local variable sans-serif font. See OFL-Inter.txt for its license. */
 @font-face {
   font-family: "Inter";
   font-style: normal;
@@ -15,12 +15,4 @@
   font-display: swap;
   src: url("./inter-dagger.woff2") format("woff2");
   unicode-range: U+2020;
-}
-
-@font-face {
-  font-family: "Newsreader";
-  font-style: normal;
-  font-weight: 200 800;
-  font-display: swap;
-  src: url("./newsreader.woff2") format("woff2");
 }
