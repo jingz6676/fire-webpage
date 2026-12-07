@@ -113,7 +113,6 @@
   syncShowcase();
 
   // Each viewer has its own object tabs and optional recording choices.
-  const viewerOrientation = window.matchMedia('(max-width: 760px)');
   function enhanceRecordingTabs(tabList) {
     const tabs = [...tabList.querySelectorAll(':scope > [role="tab"]')];
     function activate(tab) {
@@ -136,11 +135,7 @@
   document.querySelectorAll('.recording-viewer').forEach(viewer => {
     viewer.classList.add('is-enhanced');
     const objectTabs = viewer.querySelector(':scope > .recording-tools');
-    function orientTabs() {
-      objectTabs.setAttribute('aria-orientation', viewerOrientation.matches ? 'horizontal' : 'vertical');
-    }
-    orientTabs();
-    viewerOrientation.addEventListener('change', orientTabs);
+    objectTabs.setAttribute('aria-orientation', 'horizontal');
     enhanceRecordingTabs(objectTabs);
     viewer.querySelectorAll('.recording-takes').forEach(enhanceRecordingTabs);
   });

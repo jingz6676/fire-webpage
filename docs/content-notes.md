@@ -73,7 +73,7 @@ The opening standalone success-rate strip is removed; the same measured values r
 
 ## Video navigation
 
-Twelve final-generalist simulation recordings share a large viewing area, with six tool-name tabs and two numbered recording choices per tool. Real-world deployment uses a separate large viewing area with five tool-name tabs. The tool tabs form a vertical list on wide screens and a horizontal row on small screens; both tool and recording choices support keyboard navigation. Each video source is embedded once. Unselected videos pause and do not load until selected and visible; previously loaded sources are retained.
+Twelve final-generalist simulation recordings share a large viewing area, with six tool-name tabs and two numbered recording choices per tool. Real-world deployment uses a separate large viewing area with five tool-name tabs. The tool tabs form a horizontal row above each video, with horizontal scrolling on small screens; both tool and recording choices support keyboard navigation. Each video source is embedded once. Unselected videos pause and do not load until selected and visible; previously loaded sources are retained.
 
 Problem Formulation uses the two requested task photographs rather than a video with seek controls. The phone recording now appears once in the deployment viewer. The visible image labels and captions use continuous manuscript phrases: “Demonstrated initial grasp,” “Functional grasp,” “A held tool,” and “A writing grip.” The initial photograph shows palm support, so it is not described as holding the marker like a stick. “Random grasp” is not used: the paper describes demonstrated initial grasps.
 
@@ -101,3 +101,7 @@ Problem Formulation uses the two requested task photographs rather than a video 
 5. University of Chicago
 
 The affiliation mapping comes from the project owner's supplied author listing on 6 December 2026. The corresponding-author designation comes from the owner's accompanying instruction. At the owner's request, NYU and its Department of Computer Science are consolidated into one New York University entry, with all affiliation numbers updated accordingly.
+
+## Resource availability
+
+At the project owner's request, arXiv, Code, and Data are shown below the author information with a shared “Coming soon” status. These controls are disabled and have no destination URLs; the research paper, implementation, and dataset are not released by this change. The purple-and-yellow flame used by the favicon also appears before FIRE in the title block and navigation.

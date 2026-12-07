@@ -1,6 +1,6 @@
 # FIRE — Functional In-hand Reorientation
 
-Public project website: **https://jingz6676.github.io/FIRE/**
+Public project website: **https://jingz6676.github.io/fire-webpage/**
 
 This repository contains the project page and its presentation assets only. The research implementation and manuscript are not released here. Do not add paper PDFs, LaTeX sources, checkpoints, training code, or links to private repositories.
 
@@ -12,7 +12,7 @@ No package installation is required. From this directory:
 python3 -m http.server 8765
 ```
 
-Open http://localhost:8765/. All website paths are relative, so the same files work under the `/FIRE/` GitHub Pages path.
+Open http://localhost:8765/. All website paths are relative, so the same files work under the `/fire-webpage/` GitHub Pages path.
 
 ## Publish
 
