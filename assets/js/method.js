@@ -85,7 +85,7 @@
       <rect class="pi-frame" x="1040" y="70" width="156" height="333" rx="13"/>
       <g data-reveal="5" data-enter="0"><image href="${imageBase}objects.png" x="1060" y="91" width="116" height="87"/>
       <text class="pi-small" x="1118" y="196" text-anchor="middle"><tspan x="1118">Diverse Objects</tspan><tspan x="1118" dy="18">&amp; Initial Grasps</tspan></text></g>
-      <path id="pi-deploy" class="pi-route" d="M985 229 H1022 V271 H1049" marker-end="url(#pi-arrow)"/>
+      <path id="pi-deploy" class="pi-route" d="M1010 229 H1031" marker-end="url(#pi-arrow)"/>
       <g data-reveal="5" data-enter=".59" data-lift="10"><image class="pi-output" href="${imageBase}real.png" x="1050" y="230" width="136" height="120"/>
       <text class="pi-label" x="1118" y="376" text-anchor="middle" style="fill:#41835b">Functional Grasp</text></g>
     </g>
@@ -190,7 +190,8 @@
     if (fraction < start || fraction >= end) return;
     const point = path.getPointAtLength(t * length);
     const packet = packets[packetIndex];
-    packet.setAttribute('transform', `translate(${point.x} ${point.y})`);
+    // The final connector fits between two panel borders, including its packet.
+    packet.setAttribute('transform', `translate(${point.x} ${point.y}) scale(${id === 'pi-deploy' ? .6 : 1})`);
     packet.style.opacity = String(Math.min(1, t * 9, (1 - t) * 9));
     packet.style.visibility = 'visible';
   }
