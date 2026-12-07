@@ -34,11 +34,19 @@ to deployment.
 
 The six beats cover retargeting, residual teacher, specialist imitation,
 specialist PPO refinement, multi-specialist distillation, and deployment.
-Select a beat or use Next to inspect it while paused. Play/Pause and Restart
-control the timeline. Animation stops outside the viewport or in a hidden tab.
-Reduced-motion preferences disable automatic playback. On narrow screens the
+The diagram builds progressively: future stages remain hidden, arrows draw
+from source to destination, and large action-label packets arrive before the
+next policy appears. DAgger and PPO are revealed separately. The final full
+diagram holds before the next cycle. Select a beat or use Next to see its
+complete representative state while paused. Play restarts that selected beat;
+Restart replays the entire sequence. Animation stops outside the viewport or in a hidden tab.
+Reduced-motion preferences show the complete static pipeline without automatic
+playback. On narrow screens the
 diagram remains readable in a horizontal viewport centered on the current beat;
-focusing or touching that viewport pauses the tour for manual inspection.
+keyboard inspection or a deliberate horizontal drag pauses the tour. Ordinary
+clicks and vertical page scrolling do not silently pause it. All animation,
+including fades and path drawing, uses one clock so Pause freezes the exact
+frame.
 
 Interaction inspiration: the fixed SVG architecture diagram with moving tokens,
 stage highlighting, captions, and playback controls on

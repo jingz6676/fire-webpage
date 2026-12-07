@@ -11,20 +11,21 @@
 .pipeline-svg .pi-frame { fill: #fff; stroke: var(--line); stroke-width: 1.5; }
 .pipeline-svg .pi-soft { fill: #faf9fc; }
 .pipeline-svg .pi-box { fill: #fff; stroke: #d4c4e3; stroke-width: 1.5; }
-.pipeline-svg .pi-block.is-active .pi-frame { stroke: var(--accent); stroke-width: 2; }
+.pipeline-svg .pi-block.is-active .pi-frame { fill: #fcfaff; stroke: var(--accent); stroke-width: 2.5; }
 .pipeline-svg .pi-block.is-active .pi-stage { fill: #67408f; }
-.pipeline-svg .pi-policy.is-active .pi-box { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.pipeline-svg .pi-policy.is-active .pi-box { fill: #e8d9f5; stroke: #714298; stroke-width: 2.5; }
 .pipeline-svg .pi-route { fill: none; stroke: #d3cbdc; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .pipeline-svg .pi-route.is-active { stroke: var(--accent); }
+.pipeline-svg .pi-flow-trace { fill: none; stroke: #8050b0; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
 .pipeline-svg .pi-reference { fill: none; stroke: #aaa0b5; stroke-width: 2.5; stroke-linecap: round; }
-.pipeline-svg .pi-reference-progress { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.pipeline-svg .pi-reference-progress { fill: none; stroke: #8050b0; stroke-width: 4; stroke-linecap: round; }
 .pipeline-svg .pi-perturb { fill: #c88736; }
 .pipeline-svg .pi-goal { fill: #41835b; }
 .pipeline-svg .pi-focus-line { opacity: 0; fill: var(--accent-soft); }
 .pipeline-svg .pi-focus-line.is-active { opacity: 1; }
-.pipeline-svg .pi-token { fill: var(--accent); stroke: white; stroke-width: 1.7; }
+.pipeline-svg .pi-token { fill: #8050b0; stroke: white; stroke-width: 2; }
 .pipeline-svg .pi-token-goal { fill: #41835b; }
-.pipeline-svg .pi-halo { fill: none; stroke: #c88736; stroke-width: 1.4; }
+.pipeline-svg .pi-halo { fill: #f3d4aa40; stroke: #c88736; stroke-width: 2; }
 .pipeline-svg .pi-output { opacity: .68; }
 .pipeline-svg .pi-output.is-active { opacity: 1; }
 .pipeline-chapters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-top: 18px; }

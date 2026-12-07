@@ -17,42 +17,43 @@
       <text class="pi-stage" x="104" y="23" text-anchor="middle">HUMAN DEMONSTRATION</text>
       <text class="pi-title" x="104" y="49" text-anchor="middle">MoCap + data glove</text>
       <rect class="pi-frame" x="4" y="70" width="200" height="333" rx="13"/>
-      <image href="${imageBase}human.png" x="19" y="94" width="116" height="100"/>
+      <g data-reveal="0" data-enter="0" data-lift="8"><image href="${imageBase}human.png" x="19" y="94" width="116" height="100"/>
       <image href="${imageBase}mocap.png" x="133" y="99" width="59" height="57"/>
-      <text class="pi-small" x="104" y="219" text-anchor="middle">hand &amp; object poses</text>
-      <path id="pi-retarget" class="pi-route" d="M104 227 V250" marker-end="url(#pi-arrow)"/>
-      <rect class="pi-box pi-soft" x="16" y="258" width="176" height="38" rx="7"/>
-      <text class="pi-label" x="104" y="282" text-anchor="middle">Kinematic Retargeting</text>
-      <path id="pi-reference-in" class="pi-route" d="M104 297 V319" marker-end="url(#pi-arrow)"/>
-      <image href="${imageBase}references.png" x="16" y="326" width="176" height="59"/>
-      <text class="pi-small" x="104" y="431" text-anchor="middle">reference motion</text>
+      <text class="pi-small" x="104" y="219" text-anchor="middle">hand &amp; object poses</text></g>
+      <path data-reveal="0" data-enter=".08" id="pi-retarget" class="pi-route" d="M104 227 V250" marker-end="url(#pi-arrow)"/>
+      <g data-reveal="0" data-enter=".3" data-lift="8"><rect class="pi-box pi-soft" x="16" y="258" width="176" height="38" rx="7"/>
+      <text class="pi-label" x="104" y="282" text-anchor="middle">Kinematic Retargeting</text></g>
+      <path data-reveal="0" data-enter=".42" id="pi-reference-in" class="pi-route" d="M104 297 V319" marker-end="url(#pi-arrow)"/>
+      <g data-reveal="0" data-enter=".62" data-lift="10"><image href="${imageBase}references.png" x="16" y="326" width="176" height="59"/>
+      <text class="pi-small" x="104" y="431" text-anchor="middle">reference motion</text></g>
     </g>
     <g class="pi-block" data-block="1">
       <text class="pi-stage" x="327" y="23" text-anchor="middle">STAGE 1</text>
       <text class="pi-title" x="327" y="49" text-anchor="middle">Residual Teacher</text>
       <rect class="pi-frame" x="232" y="70" width="190" height="333" rx="13"/>
-      <text class="pi-label" x="327" y="106" text-anchor="middle"><tspan x="327">Single Teacher</tspan><tspan x="327" dy="22">for All Objects</tspan></text>
-      <g class="pi-policy" data-policy="teacher"><rect class="pi-box" x="250" y="186" width="86" height="86" rx="12"/><text class="pi-math" x="293" y="239" text-anchor="middle">π<tspan font-size="19" dy="7">T</tspan></text></g>
-      <text class="pi-small" x="370" y="174" text-anchor="middle"><tspan x="370">residual</tspan><tspan x="370" dy="18">action</tspan></text>
-      <path id="pi-residual" class="pi-route" d="M336 229 H374" marker-end="url(#pi-arrow)"/>
-      <path id="pi-teacher-in" class="pi-route" d="M204 354 H293 V273" marker-end="url(#pi-arrow)"/>
-      <path id="pi-add-reference" class="pi-route" d="M293 354 H391 V246" marker-end="url(#pi-arrow)"/>
-      <circle class="pi-box" cx="391" cy="229" r="16"/><path d="M383 229 H399 M391 221 V237" stroke="#7953a5" stroke-width="1.8"/>
+      <text data-reveal="1" data-enter=".28" class="pi-label" x="327" y="106" text-anchor="middle"><tspan x="327">Single Teacher</tspan><tspan x="327" dy="22">for All Objects</tspan></text>
+      <g data-reveal="1" data-enter=".28" data-lift="10" class="pi-policy" data-policy="teacher"><rect class="pi-box" x="250" y="186" width="86" height="86" rx="12"/><text class="pi-math" x="293" y="239" text-anchor="middle">π<tspan font-size="19" dy="7">T</tspan></text></g>
+      <text data-reveal="1" data-enter=".4" class="pi-small" x="370" y="174" text-anchor="middle"><tspan x="370">residual</tspan><tspan x="370" dy="18">action</tspan></text>
+      <path data-reveal="1" data-enter=".4" id="pi-residual" class="pi-route" d="M336 229 H374" marker-end="url(#pi-arrow)"/>
+      <path data-reveal="1" data-enter="0" id="pi-teacher-in" class="pi-route" d="M204 354 H293 V273" marker-end="url(#pi-arrow)"/>
+      <path data-reveal="1" data-enter=".32" id="pi-add-reference" class="pi-route" d="M293 354 H391 V246" marker-end="url(#pi-arrow)"/>
+      <g data-reveal="1" data-enter=".6"><circle class="pi-box" cx="391" cy="229" r="16"/><path d="M383 229 H399 M391 221 V237" stroke="#7953a5" stroke-width="1.8"/></g>
     </g>
     <g class="pi-block" data-block="2 3">
       <text class="pi-stage" x="632" y="23" text-anchor="middle">STAGE 2</text>
       <text class="pi-title" x="632" y="49" text-anchor="middle">Reference-wise Specialist</text>
       <rect class="pi-frame" x="458" y="70" width="348" height="333" rx="13"/>
       <rect class="pi-focus-line" data-focus="2" x="470" y="85" width="324" height="28" rx="5"/>
-      <text class="pi-label" x="480" y="105"><tspan font-weight="600">1  Imitate the teacher</tspan> (DAgger)</text>
+      <text data-reveal="2" data-enter="0" class="pi-label" x="480" y="105"><tspan font-weight="600">1  Imitate the teacher</tspan> (DAgger)</text>
       <path id="pi-teacher-out" class="pi-route" d="M408 229 H443 V132 H519" marker-end="url(#pi-arrow)"/>
-      <path id="pi-fan" class="pi-route" d="M473 132 H731 M525 132 V153 M628 132 V153 M731 132 V153"/>
-      ${[0, 1, 2].map((i) => `<g class="pi-policy" data-policy="specialist-${i}">
+      <path data-reveal="2" data-enter=".18" id="pi-fan" class="pi-route" d="M473 132 H731 M525 132 V153 M628 132 V153 M731 132 V153"/>
+      ${[0, 1, 2].map((i) => `<g data-reveal="2" data-enter="${.36 + i * .2}" data-lift="12" class="pi-policy" data-policy="specialist-${i}">
         <rect class="pi-box" x="${490 + i * 103}" y="150" width="76" height="51" rx="7"/>
         <rect class="pi-box" x="${485 + i * 103}" y="156" width="76" height="51" rx="7"/>
         <text class="pi-math" x="${523 + i * 103}" y="190" text-anchor="middle" style="font-size:25px">E<tspan font-size="15" dy="5">k</tspan><tspan dy="-5">(o)</tspan></text></g>`).join('')}
-      <text class="pi-small" x="632" y="229" text-anchor="middle">one specialist per reference</text>
-      <path id="pi-refine" class="pi-route" d="M480 231 V255" marker-end="url(#pi-arrow)"/>
+      <text data-reveal="2" data-enter=".77" class="pi-small pi-specialist-caption" x="632" y="229" text-anchor="middle">one specialist per reference</text>
+      <g data-reveal="3" data-enter="0"><path id="pi-refine" class="pi-route" d="M480 231 V255" marker-end="url(#pi-arrow)"/></g>
+      <g data-reveal="3" data-enter=".13">
       <rect class="pi-focus-line" data-focus="3" x="470" y="261" width="324" height="28" rx="5"/>
       <text class="pi-label" x="480" y="281"><tspan font-weight="600">2  Refine by RL</tspan> (PPO)</text>
       <rect fill="#fbf5ed" x="574" y="305" width="111" height="69" rx="7"/>
@@ -64,28 +65,29 @@
       <text class="pi-small" x="480" y="314">Initial Grasp</text><text class="pi-small" x="792" y="303" text-anchor="end" style="fill:#41835b">Functional Grasp</text>
       <text class="pi-small" x="632" y="391" text-anchor="middle">Perturbed Grasp</text>
       <text class="pi-small" x="632" y="431" text-anchor="middle">reference motion progress</text>
+      </g>
     </g>
     <g class="pi-block" data-block="4">
       <text class="pi-stage" x="920" y="23" text-anchor="middle">STAGE 3</text>
       <text class="pi-title" x="920" y="49" text-anchor="middle">Generalist</text>
       <rect class="pi-frame" x="838" y="70" width="164" height="333" rx="13"/>
-      <text class="pi-label" x="920" y="110" text-anchor="middle">one policy</text>
+      <g data-reveal="4" data-enter=".29" data-lift="10"><text class="pi-label" x="920" y="110" text-anchor="middle">one policy</text>
       <text class="pi-small" x="920" y="136" text-anchor="middle"><tspan x="920">For all objects</tspan><tspan x="920" dy="19">&amp; different grasps</tspan></text>
       <g class="pi-policy" data-policy="generalist"><rect class="pi-box" x="855" y="186" width="130" height="86" rx="12"/>
-      <text class="pi-math" x="920" y="238" text-anchor="middle" style="font-size:27px">π<tspan font-size="16" dy="6">θ</tspan><tspan dy="-6">(o, c)</tspan></text></g>
+      <text class="pi-math" x="920" y="238" text-anchor="middle" style="font-size:27px">π<tspan font-size="16" dy="6">θ</tspan><tspan dy="-6">(o, c)</tspan></text></g></g>
       <path id="pi-distill" class="pi-route" d="M806 229 H853" marker-end="url(#pi-arrow)"/>
-      <text class="pi-small" x="824" y="181" text-anchor="middle" transform="rotate(-90 824 181)">distill</text>
-      <text class="pi-small" x="920" y="330" text-anchor="middle">reference-free</text>
+      <text data-reveal="4" data-enter="0" class="pi-small" x="829" y="251" text-anchor="middle">distill</text>
+      <text data-reveal="4" data-enter=".79" class="pi-small" x="920" y="330" text-anchor="middle">reference-free</text>
     </g>
     <g class="pi-block" data-block="5">
       <text class="pi-stage" x="1120" y="23" text-anchor="middle">ZERO-SHOT</text>
       <text class="pi-title" x="1120" y="49" text-anchor="middle">Sim-to-real</text>
       <rect class="pi-frame" x="1040" y="70" width="156" height="333" rx="13"/>
-      <image href="${imageBase}objects.png" x="1060" y="91" width="116" height="87"/>
-      <text class="pi-small" x="1118" y="196" text-anchor="middle"><tspan x="1118">Diverse Objects</tspan><tspan x="1118" dy="18">&amp; Initial Grasps</tspan></text>
+      <g data-reveal="5" data-enter="0"><image href="${imageBase}objects.png" x="1060" y="91" width="116" height="87"/>
+      <text class="pi-small" x="1118" y="196" text-anchor="middle"><tspan x="1118">Diverse Objects</tspan><tspan x="1118" dy="18">&amp; Initial Grasps</tspan></text></g>
       <path id="pi-deploy" class="pi-route" d="M985 229 H1022 V271 H1049" marker-end="url(#pi-arrow)"/>
-      <image class="pi-output" href="${imageBase}real.png" x="1050" y="230" width="136" height="120"/>
-      <text class="pi-label" x="1118" y="376" text-anchor="middle" style="fill:#41835b">Functional Grasp</text>
+      <g data-reveal="5" data-enter=".59" data-lift="10"><image class="pi-output" href="${imageBase}real.png" x="1050" y="230" width="136" height="120"/>
+      <text class="pi-label" x="1118" y="376" text-anchor="middle" style="fill:#41835b">Functional Grasp</text></g>
     </g>
     <g id="pi-particles" aria-hidden="true"></g>`;
 
@@ -96,10 +98,15 @@
   const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
   const blocks = [...svg.querySelectorAll('[data-block]')];
   const policies = [...svg.querySelectorAll('[data-policy]')];
+  const reveals = [...svg.querySelectorAll('[data-reveal]')];
   const routes = [...svg.querySelectorAll('.pi-route')];
   const progress = svg.querySelector('#pi-motion-progress');
   const particles = svg.querySelector('#pi-particles');
   const pathCache = new Map();
+  const traces = new Map();
+  const traceLayer = document.createElementNS(NS, 'g');
+  traceLayer.setAttribute('aria-hidden', 'true');
+  svg.insertBefore(traceLayer, particles);
   const pathData = (id) => {
     if (!pathCache.has(id)) {
       const path = svg.querySelector(`#${id}`);
@@ -107,89 +114,145 @@
     }
     return pathCache.get(id);
   };
-  const dots = Array.from({length: 6}, () => {
-    const dot = document.createElementNS(NS, 'circle');
-    dot.setAttribute('r', '4.5'); dot.setAttribute('class', 'pi-token');
-    particles.append(dot); return dot;
+  // Parallel branches carry action labels, not policy parameters.
+  [525, 628, 731].forEach((x, i) => {
+    const branch = document.createElementNS(NS, 'path');
+    branch.id = `pi-branch-${i}`;
+    branch.setAttribute('d', `M473 132 H${x} V153`);
+    branch.style.visibility = 'hidden';
+    svg.append(branch);
+    const distill = document.createElementNS(NS, 'path');
+    distill.id = `pi-label-${i}`;
+    distill.setAttribute('d', `M${523 + i * 103} 207 V245 H782 Q807 245 807 229 H854`);
+    distill.style.visibility = 'hidden';
+    svg.append(distill);
   });
+  [...routes.map((r) => r.id), 'pi-branch-0', 'pi-branch-1', 'pi-branch-2', 'pi-label-0', 'pi-label-1', 'pi-label-2'].forEach((id) => {
+    const {path, length} = pathData(id);
+    const trace = document.createElementNS(NS, 'path');
+    trace.setAttribute('d', path.getAttribute('d'));
+    trace.setAttribute('class', 'pi-flow-trace');
+    trace.style.strokeDasharray = String(length);
+    traceLayer.append(trace); traces.set(id, trace);
+  });
+  const packets = Array.from({length: 5}, () => {
+    const packet = document.createElementNS(NS, 'g');
+    packet.innerHTML = '<rect class="pi-token" x="-10" y="-7" width="20" height="14" rx="3"/>';
+    particles.append(packet); return packet;
+  });
+  const motionDot = document.createElementNS(NS, 'circle');
+  motionDot.setAttribute('r', '8'); motionDot.setAttribute('class', 'pi-token'); particles.append(motionDot);
   const halo = document.createElementNS(NS, 'circle');
   halo.setAttribute('class', 'pi-halo'); particles.append(halo);
-  const durations = [4300, 4600, 4600, 5500, 4600, 4200];
+  const durations = [3600, 4200, 4800, 5200, 4700, 7000];
   const motionLength = pathData('pi-motion').length;
   const centers = [104, 327, 632, 632, 920, 1118];
   const stageRoutes = [
     ['pi-retarget', 'pi-reference-in'],
-    ['pi-teacher-in', 'pi-add-reference', 'pi-residual', 'pi-teacher-out'],
+    ['pi-teacher-in', 'pi-add-reference', 'pi-residual'],
     ['pi-teacher-out', 'pi-fan'],
     ['pi-refine'], ['pi-distill'], ['pi-deploy']
   ];
   let stage = 0, elapsed = 0, previous = 0, frame = 0, visible = false;
-  let playing = !motionQuery.matches;
-  let lastSpecialist = -1;
+  let playing = !motionQuery.matches, inspecting = motionQuery.matches;
+  const clamp = (n) => Math.max(0, Math.min(1, n));
+  const ease = (n) => { const t = clamp(n); return t * t * (3 - 2 * t); };
+  const segment = (fraction, start, end) => clamp((fraction - start) / (end - start));
 
-  function positionDot(dot, id, fraction) {
-    const {path, length} = pathData(id);
-    const point = path.getPointAtLength(Math.max(0, Math.min(1, fraction)) * length);
-    dot.setAttribute('cx', point.x); dot.setAttribute('cy', point.y);
-    dot.style.visibility = 'visible';
-  }
   function centerStage(smooth) {
     if (viewport.scrollWidth <= viewport.clientWidth + 1) return;
     const x = centers[stage] * svg.getBoundingClientRect().width / 1200;
     viewport.scrollTo({left: x - viewport.clientWidth / 2, behavior: smooth && !motionQuery.matches ? 'smooth' : 'instant'});
   }
-  function selectStage(index, recenter = true) {
-    stage = index; elapsed = 0; lastSpecialist = -1;
+  function selectStage(index, inspect = false, recenter = true) {
+    stage = index; elapsed = 0; inspecting = inspect;
     animation.dataset.stage = String(stage);
     chapters.forEach((button, i) => button.setAttribute('aria-pressed', String(i === stage)));
     captions.forEach((caption, i) => { caption.hidden = i !== stage; });
-    blocks.forEach((block) => block.classList.toggle('is-active', block.dataset.block.split(' ').includes(String(stage))));
+    blocks.forEach((block) => {
+      const beats = block.dataset.block.split(' ').map(Number);
+      block.classList.toggle('is-active', beats.includes(stage));
+      block.dataset.state = Math.min(...beats) > stage ? 'future' : beats.includes(stage) ? 'current' : 'past';
+    });
     routes.forEach((route) => route.classList.toggle('is-active', stageRoutes[stage].includes(route.id)));
-    policies.forEach((node) => node.classList.toggle('is-active', (stage === 1 && node.dataset.policy === 'teacher') || (stage >= 4 && node.dataset.policy === 'generalist')));
     svg.querySelectorAll('[data-focus]').forEach((row) => row.classList.toggle('is-active', Number(row.dataset.focus) === stage));
     svg.querySelector('.pi-output').classList.toggle('is-active', stage === 5);
     if (recenter) centerStage(playing);
-    draw(motionQuery.matches ? .55 : 0);
+    draw(inspect ? 1 : 0);
+  }
+  function flow(id, start, end, fraction, packetIndex = 0) {
+    const t = segment(fraction, start, end);
+    const {path, length} = pathData(id);
+    const trace = traces.get(id);
+    trace.style.visibility = fraction >= start ? 'visible' : 'hidden';
+    trace.style.strokeDashoffset = String(length * (1 - t));
+    // Arrival is followed by a readable hold, rather than an immediate wrap-around.
+    if (fraction < start || fraction >= end) return;
+    const point = path.getPointAtLength(t * length);
+    const packet = packets[packetIndex];
+    packet.setAttribute('transform', `translate(${point.x} ${point.y})`);
+    packet.style.opacity = String(Math.min(1, t * 9, (1 - t) * 9));
+    packet.style.visibility = 'visible';
   }
   function draw(fraction) {
-    dots.forEach((dot) => { dot.style.visibility = 'hidden'; });
-    halo.style.visibility = 'hidden';
-    const cycle = (fraction * 2) % 1;
+    packets.forEach((packet) => { packet.style.visibility = 'hidden'; });
+    traces.forEach((trace) => { trace.style.visibility = 'hidden'; });
+    motionDot.style.visibility = 'hidden'; halo.style.visibility = 'hidden';
+    blocks.forEach((block) => {
+      const first = Number(block.dataset.block.split(' ')[0]);
+      block.style.opacity = String(first > stage ? 0 : first === stage && !inspecting ? ease(fraction / .1) : 1);
+      block.style.visibility = first > stage ? 'hidden' : 'visible';
+    });
+    reveals.forEach((node) => {
+      const beat = Number(node.dataset.reveal);
+      const amount = beat < stage ? 1 : beat > stage ? 0 : ease((fraction - Number(node.dataset.enter || 0)) / .09);
+      node.style.opacity = String(amount);
+      node.style.visibility = amount === 0 ? 'hidden' : 'visible';
+      if (node.dataset.lift) node.setAttribute('transform', `translate(0 ${(1 - amount) * Number(node.dataset.lift)})`);
+    });
+    // This annotation briefly makes room for the action-label routes underneath it.
+    svg.querySelector('.pi-specialist-caption').style.visibility = stage === 4 ? 'hidden' : stage >= 2 && (stage > 2 || fraction > .77) ? 'visible' : 'hidden';
+    let specialist = -1;
     if (stage === 0) {
-      positionDot(dots[0], 'pi-retarget', cycle);
-      positionDot(dots[1], 'pi-reference-in', (cycle + .5) % 1);
+      flow('pi-retarget', .09, .32, fraction);
+      flow('pi-reference-in', .43, .65, fraction, 1);
     } else if (stage === 1) {
-      ['pi-teacher-in', 'pi-add-reference', 'pi-residual', 'pi-teacher-out'].forEach((id, i) => positionDot(dots[i], id, (cycle + i * .19) % 1));
+      flow('pi-teacher-in', .04, .3, fraction);
+      flow('pi-add-reference', .34, .65, fraction, 1);
+      flow('pi-residual', .43, .65, fraction, 2);
     } else if (stage === 2) {
-      positionDot(dots[0], 'pi-teacher-out', cycle);
-      // Independent branches label per-reference policies; they are not a chain.
-      [525, 628, 731].forEach((x, i) => {
-        const t = (cycle + i / 3) % 1;
-        const distance = (x - 473) + 22, travel = distance * t;
-        dots[i + 1].setAttribute('cx', Math.min(x, 473 + travel));
-        dots[i + 1].setAttribute('cy', 132 + Math.max(0, travel - (x - 473)));
-        dots[i + 1].style.visibility = 'visible';
-      });
+      flow('pi-teacher-out', .02, .23, fraction);
+      [0, 1, 2].forEach((i) => flow(`pi-branch-${i}`, .22 + i * .2, .4 + i * .2, fraction, i + 1));
+      specialist = Math.min(2, Math.max(0, Math.floor((fraction - .22) / .2)));
     } else if (stage === 3) {
-      positionDot(dots[0], 'pi-motion', fraction);
+      flow('pi-refine', .02, .16, fraction);
+      const t = segment(fraction, .23, .87);
+      if (fraction >= .23 && fraction < .9) {
+        const point = pathData('pi-motion').path.getPointAtLength(t * motionLength);
+        motionDot.setAttribute('cx', point.x); motionDot.setAttribute('cy', point.y);
+        motionDot.style.visibility = 'visible';
+      }
       const perturbations = [[583, 352], [647, 317], [675, 367]];
-      const [x, y] = perturbations[Math.min(2, Math.floor(fraction * 3))];
-      halo.setAttribute('cx', x); halo.setAttribute('cy', y);
-      halo.setAttribute('r', 7 + (fraction * 3 % 1) * 8);
-      halo.setAttribute('opacity', 1 - (fraction * 3 % 1) * .65);
-      halo.style.visibility = 'visible';
+      if (fraction >= .24 && fraction < .87) {
+        const [x, y] = perturbations[Math.min(2, Math.floor(t * 3))];
+        halo.setAttribute('cx', x); halo.setAttribute('cy', y);
+        halo.setAttribute('r', 8 + (t * 3 % 1) * 14);
+        halo.setAttribute('opacity', 1 - (t * 3 % 1) * .7);
+        halo.style.visibility = 'visible';
+      }
+      specialist = 0;
     } else if (stage === 4) {
-      positionDot(dots[0], 'pi-distill', (fraction * 3) % 1);
+      [0, 1, 2].forEach((i) => flow(`pi-label-${i}`, .03 + i * .25, .34 + i * .25, fraction, i));
+      specialist = Math.min(2, Math.floor(fraction * 3));
     } else {
-      positionDot(dots[0], 'pi-deploy', cycle);
+      flow('pi-deploy', .25, .62, fraction);
     }
-    const specialist = stage === 2 || stage === 4 ? Math.min(2, Math.floor(fraction * 3)) : stage === 3 ? 0 : -1;
-    if (specialist !== lastSpecialist) {
-      policies.filter((p) => p.dataset.policy.startsWith('specialist')).forEach((p, i) => p.classList.toggle('is-active', i === specialist));
-      lastSpecialist = specialist;
-    }
+    policies.forEach((node) => {
+      const name = node.dataset.policy;
+      node.classList.toggle('is-active', name === 'teacher' ? stage === 1 : name === 'generalist' ? stage >= 4 : name === `specialist-${specialist}`);
+    });
     progress.style.strokeDasharray = String(motionLength);
-    progress.style.strokeDashoffset = String(motionLength * (stage === 3 ? 1 - fraction : 1));
+    progress.style.strokeDashoffset = String(motionLength * (stage < 3 ? 1 : stage === 3 ? 1 - segment(fraction, .23, .87) : 0));
     timeline.style.transform = `scaleX(${(stage + fraction) / durations.length})`;
   }
   function sync() {
@@ -210,22 +273,42 @@
     draw(elapsed / durations[stage]);
     frame = requestAnimationFrame(tick);
   }
-  play.addEventListener('click', () => { playing = !playing; sync(); });
+  play.addEventListener('click', () => {
+    playing = !playing;
+    if (playing && inspecting) { inspecting = false; elapsed = 0; draw(0); }
+    sync();
+  });
   animation.querySelector('.pipeline-next').addEventListener('click', () => {
-    playing = false; selectStage((stage + 1) % durations.length); sync();
+    playing = false; selectStage((stage + 1) % durations.length, true); sync();
   });
   animation.querySelector('.pipeline-restart').addEventListener('click', () => {
-    selectStage(0); sync();
+    playing = true; selectStage(0); sync();
   });
   chapters.forEach((button, index) => button.addEventListener('click', () => {
-    playing = false; selectStage(index); sync();
+    playing = false; selectStage(index, true); sync();
   }));
-  // A deliberate touch/drag pauses the auto-tour so the viewer can inspect the figure.
-  viewport.addEventListener('pointerdown', () => { playing = false; sync(); });
-  viewport.addEventListener('focus', () => { playing = false; sync(); });
+  // Normal clicks and vertical scrolling do not silently pause the animation.
+  // Deliberate horizontal inspection (touch, wheel, or keyboard) does.
+  let dragStart = null;
+  viewport.addEventListener('pointerdown', (event) => { dragStart = {x: event.clientX, y: event.clientY}; });
+  viewport.addEventListener('pointermove', (event) => {
+    if (!dragStart) return;
+    const dx = Math.abs(event.clientX - dragStart.x), dy = Math.abs(event.clientY - dragStart.y);
+    if (dx > 12 && dx > dy) { playing = false; dragStart = null; sync(); }
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach((type) => viewport.addEventListener(type, () => { dragStart = null; }));
+  viewport.addEventListener('wheel', (event) => {
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY) || event.shiftKey) { playing = false; sync(); }
+  }, {passive: true});
+  viewport.addEventListener('focus', () => {
+    if (viewport.matches(':focus-visible')) { playing = false; sync(); }
+  });
+  viewport.addEventListener('keydown', (event) => {
+    if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) { playing = false; sync(); }
+  });
   document.addEventListener('visibilitychange', sync);
   motionQuery.addEventListener('change', () => {
-    playing = false; selectStage(stage); sync();
+    playing = false; selectStage(motionQuery.matches ? 5 : stage, true); sync();
   });
   new IntersectionObserver((entries) => {
     visible = entries[0].isIntersecting && entries[0].intersectionRatio >= .12;
@@ -238,6 +321,6 @@
   }, {passive: true});
   animation.hidden = false;
   root.classList.add('is-animated');
-  selectStage(0, false);
+  selectStage(motionQuery.matches ? 5 : 0, motionQuery.matches, motionQuery.matches);
   sync();
 })();
