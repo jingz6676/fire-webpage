@@ -11,8 +11,8 @@
   const imageBase = 'assets/images/pipeline/';
   svg.innerHTML = `
     <title id="pipeline-title">FIRE: Teacher–Specialist–Generalist Pipeline</title>
-    <desc id="pipeline-description">Human Demonstration. Kinematic Retargeting. Stage 1: Residual Teacher. Stage 2: Reference-wise Specialist: Imitate the teacher (DAgger), Refine by RL (PPO). Stage 3: multi-specialist distillation with DAgger: the generalist acts, and the running demonstration’s specialist labels its states. Zero-shot Sim-to-real.</desc>
-    <defs><marker id="pi-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#aa9bb9"/></marker><marker id="pi-observation-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#367f91"/></marker></defs>
+    <desc id="pipeline-description">Human Demonstration. Kinematic Retargeting. Stage 1: Residual Teacher. Stage 2: Reference-wise Specialist: Imitate the teacher (DAgger), Refine by RL (PPO). Stage 3: multi-specialist distillation with DAgger. Zero-shot Sim-to-real.</desc>
+    <defs><marker id="pi-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#aa9bb9"/></marker></defs>
     <g class="pi-block" data-block="0">
       <text class="pi-stage" x="104" y="23" text-anchor="middle">HUMAN DEMONSTRATION</text>
       <text class="pi-title" x="104" y="49" text-anchor="middle">MoCap + data glove</text>
@@ -80,13 +80,7 @@
       <g class="pi-policy" data-policy="generalist"><rect class="pi-box" x="855" y="186" width="130" height="86" rx="12"/>
       <text class="pi-math" x="920" y="238" text-anchor="middle" style="font-size:27px">π<tspan font-size="16" dy="6">θ</tspan><tspan dy="-6">(o, c)</tspan></text></g></g>
       <path id="pi-distill" class="pi-route" d="M806 229 H853" marker-end="url(#pi-arrow)"/>
-      <g data-reveal="4" data-enter=".1">
-        <text class="pi-small" x="910" y="298" text-anchor="middle">the generalist acts</text>
-        <path id="pi-act" class="pi-route" d="M977 273 V317" marker-end="url(#pi-arrow)"/>
-        <rect class="pi-state-box" x="855" y="320" width="130" height="42" rx="8"/>
-        <text class="pi-small pi-state-label" x="920" y="346" text-anchor="middle">visited states</text>
-      </g>
-      <text data-reveal="4" data-enter=".84" class="pi-small" x="920" y="388" text-anchor="middle">reference-free</text>
+      <text data-reveal="4" data-enter=".84" class="pi-small" x="920" y="330" text-anchor="middle">reference-free</text>
       <text data-reveal="4" data-enter=".1" class="pi-small" x="920" y="431" text-anchor="middle">deployable observation</text>
       <text data-reveal="4" data-enter=".1" class="pi-small" x="920" y="450" text-anchor="middle">+ object code</text>
     </g>
@@ -125,8 +119,8 @@
     }
     return pathCache.get(id);
   };
-  // DAgger routes distinguish visited observations from action labels.
-  // Only the specialist for the running demonstration labels each state.
+  // Match the paper overview: forward distillation from specialists.
+  // Packets represent action labels, never policy parameters.
   [525, 628, 731].forEach((x, i) => {
     const branch = document.createElementNS(NS, 'path');
     branch.id = `pi-branch-${i}`;
@@ -138,19 +132,13 @@
     distill.setAttribute('d', `M${523 + i * 103} 207 V245 H782 Q807 245 807 229 H854`);
     distill.style.visibility = 'hidden';
     svg.append(distill);
-    const observation = document.createElementNS(NS, 'path');
-    observation.id = `pi-observation-${i}`;
-    observation.setAttribute('d', `M855 341 H819 V122 H${x + 26} V151`);
-    observation.style.visibility = 'hidden';
-    svg.append(observation);
   });
-  [...routes.map((r) => r.id), 'pi-branch-0', 'pi-branch-1', 'pi-branch-2', 'pi-label-0', 'pi-label-1', 'pi-label-2', 'pi-observation-0', 'pi-observation-1', 'pi-observation-2'].forEach((id) => {
+  [...routes.map((r) => r.id), 'pi-branch-0', 'pi-branch-1', 'pi-branch-2', 'pi-label-0', 'pi-label-1', 'pi-label-2'].forEach((id) => {
     const {path, length} = pathData(id);
     const trace = document.createElementNS(NS, 'path');
     trace.setAttribute('d', path.getAttribute('d'));
-    const observation = id.startsWith('pi-observation-');
-    trace.setAttribute('class', observation ? 'pi-flow-trace pi-observation-trace' : 'pi-flow-trace');
-    trace.setAttribute('marker-end', observation ? 'url(#pi-observation-arrow)' : 'url(#pi-arrow)');
+    trace.setAttribute('class', 'pi-flow-trace');
+    trace.setAttribute('marker-end', 'url(#pi-arrow)');
     trace.style.strokeDasharray = String(length);
     traceLayer.append(trace); traces.set(id, trace);
   });
@@ -161,13 +149,13 @@
   });
   const halo = document.createElementNS(NS, 'circle');
   halo.setAttribute('class', 'pi-halo'); particles.append(halo);
-  const durations = [3600, 4200, 4800, 9000, 12000, 7000];
+  const durations = [3600, 4200, 4800, 9000, 9000, 7000];
   const centers = [104, 327, 632, 632, 800, 1118];
   const stageRoutes = [
     ['pi-retarget', 'pi-reference-in'],
     ['pi-teacher-in', 'pi-add-reference', 'pi-residual'],
     ['pi-teacher-out', 'pi-fan'],
-    ['pi-refine'], ['pi-act', 'pi-distill'], ['pi-deploy']
+    ['pi-refine'], ['pi-distill'], ['pi-deploy']
   ];
   let stage = 0, elapsed = 0, previous = 0, frame = 0, visible = false;
   let playbackRate = Number(speed.value);
@@ -210,7 +198,6 @@
     const packet = packets[packetIndex];
     // The final connector fits between two panel borders, including its packet.
     packet.setAttribute('transform', `translate(${point.x} ${point.y}) scale(${id === 'pi-deploy' ? .6 : 1})`);
-    packet.classList.toggle('is-observation', id.startsWith('pi-observation-'));
     packet.style.opacity = String(Math.min(1, t * 9, (1 - t) * 9));
     packet.style.visibility = 'visible';
   }
@@ -263,17 +250,14 @@
         halo.style.visibility = 'visible';
       }
     } else if (stage === 4) {
-      // Three illustrative demonstrations, each with its own DAgger cycle:
-      // the generalist acts -> its visited state -> the matching specialist
-      // labels that state -> update the generalist. No multi-expert voting.
+      // Illustrate the paper’s forward distillation arrow, one specialist’s
+      // action labels at a time. Sampling is not drawn as an extra module.
       const sequence = segment(fraction, .18, .91) * 3;
       specialist = Math.min(2, Math.floor(sequence));
       const local = sequence - specialist;
       if (fraction >= .18) {
-        flow('pi-act', 0, .2, local);
-        flow(`pi-observation-${specialist}`, .22, .56, local, 1);
-        flow(`pi-label-${specialist}`, .58, .87, local, 2);
-        updating = local >= .87;
+        flow(`pi-label-${specialist}`, .12, .72, local);
+        updating = local >= .72;
       }
     } else {
       flow('pi-deploy', .25, .62, fraction);
@@ -284,15 +268,15 @@
       node.classList.toggle('is-refined', name.startsWith('specialist-') && Number(name.split('-')[1]) < refinedCount);
       node.classList.toggle('is-updating', name === 'generalist' && updating);
     });
-    // Keep a complete, representative closed loop when paused or at deployment.
+    // Retain a representative forward label route when paused or at deployment.
     if ((stage === 4 && fraction >= .91) || stage === 5) {
       if (stage === 4) traces.forEach((trace) => { trace.style.visibility = 'hidden'; });
-      ['pi-act', 'pi-observation-1', 'pi-label-1'].forEach((id) => {
+      ['pi-label-1'].forEach((id) => {
         const trace = traces.get(id);
         trace.style.visibility = 'visible';
         trace.style.strokeDashoffset = '0';
       });
-      // A single representative specialist makes the state/label pairing clear.
+      // Keep one label source highlighted in the representative paused state.
       if (stage === 4) {
         policies.filter((node) => node.dataset.policy.startsWith('specialist-')).forEach((node) => {
           node.classList.toggle('is-active', node.dataset.policy === 'specialist-1');
