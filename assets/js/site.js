@@ -112,32 +112,38 @@
   });
   syncShowcase();
 
-  // A large simulation player with six manuscript tool labels.
-  const simulationViewer = document.querySelector('.simulation-viewer');
-  const simulationTabs = [...document.querySelectorAll('.simulation-tools [role="tab"]')];
-  const simulationOrientation = window.matchMedia('(max-width: 760px)');
-  function setSimulationOrientation() {
-    document.querySelector('.simulation-tools').setAttribute('aria-orientation', simulationOrientation.matches ? 'horizontal' : 'vertical');
+  // Each viewer has its own object tabs and optional recording choices.
+  const viewerOrientation = window.matchMedia('(max-width: 760px)');
+  function enhanceRecordingTabs(tabList) {
+    const tabs = [...tabList.querySelectorAll(':scope > [role="tab"]')];
+    function activate(tab) {
+      tabs.forEach(item => {
+        const active = item === tab;
+        item.setAttribute('aria-selected', String(active));
+        item.tabIndex = active ? 0 : -1;
+        const panel = document.getElementById(item.getAttribute('aria-controls'));
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('aria-labelledby', item.id);
+        panel.tabIndex = 0;
+        panel.hidden = !active;
+      });
+    }
+    tabList.hidden = false;
+    tabs.forEach(tab => tab.addEventListener('click', () => activate(tab)));
+    keyboardTabs(tabs, activate);
+    activate(tabs[0]);
   }
-  function chooseSimulation(tab) {
-    simulationTabs.forEach(item => {
-      const active = item === tab;
-      item.setAttribute('aria-selected', String(active));
-      item.tabIndex = active ? 0 : -1;
-      const panel = document.getElementById(item.getAttribute('aria-controls'));
-      panel.setAttribute('role', 'tabpanel');
-      panel.setAttribute('aria-labelledby', item.id);
-      panel.tabIndex = 0;
-      panel.hidden = !active;
-    });
-  }
-  simulationViewer.classList.add('is-enhanced');
-  document.querySelector('.simulation-tools').hidden = false;
-  setSimulationOrientation();
-  simulationOrientation.addEventListener('change', setSimulationOrientation);
-  simulationTabs.forEach(tab => tab.addEventListener('click', () => chooseSimulation(tab)));
-  keyboardTabs(simulationTabs, chooseSimulation);
-  chooseSimulation(simulationTabs[0]);
+  document.querySelectorAll('.recording-viewer').forEach(viewer => {
+    viewer.classList.add('is-enhanced');
+    const objectTabs = viewer.querySelector(':scope > .recording-tools');
+    function orientTabs() {
+      objectTabs.setAttribute('aria-orientation', viewerOrientation.matches ? 'horizontal' : 'vertical');
+    }
+    orientTabs();
+    viewerOrientation.addEventListener('change', orientTabs);
+    enhanceRecordingTabs(objectTabs);
+    viewer.querySelectorAll('.recording-takes').forEach(enhanceRecordingTabs);
+  });
 
   // Inline footage loads only when it is visible and respects manual pause.
   document.querySelectorAll('.inline-video').forEach(video => {
