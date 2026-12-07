@@ -299,6 +299,9 @@ strong { font-weight: 600; }
 .scope-note h3 { font-size: 21px; }
 .scope-note p { color: var(--body); font-size: 16px; line-height: 1.8; }
 .citation-section h2 { margin-bottom: 24px; }
+.acknowledgments-section h2 { margin-bottom: 24px; }
+.acknowledgments-section p { color: var(--body); font-size: 16px; line-height: 1.8; }
+.acknowledgments-section p + p { margin-top: 16px; }
 .citation-block { position: relative; padding: 72px 28px 28px; border: 1px solid var(--line); border-radius: 10px; background: var(--canvas); }
 .citation-block pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 15px/1.75 ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; }
 .citation-block code { font: inherit; }
